@@ -24,39 +24,25 @@ export function playClickSound(enabled: boolean): void {
 
     const now = ctx.currentTime;
     const filter = ctx.createBiquadFilter();
-    filter.type = 'highpass';
-    filter.frequency.setValueAtTime(320, now);
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(900, now);
     filter.connect(ctx.destination);
 
+    // Soft, warm sine tap with gentle pitch drop and low gain
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(920, now);
-    osc.frequency.exponentialRampToValueAtTime(240, now + 0.028);
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(480, now);
+    osc.frequency.exponentialRampToValueAtTime(300, now + 0.045);
 
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(0.11, now + 0.003);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.036);
+    gain.gain.linearRampToValueAtTime(0.045, now + 0.006);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
 
     osc.connect(gain);
     gain.connect(filter);
     osc.start(now);
-    osc.stop(now + 0.04);
-
-    const tickOsc = ctx.createOscillator();
-    const tickGain = ctx.createGain();
-    tickOsc.type = 'sine';
-    tickOsc.frequency.setValueAtTime(1650, now);
-    tickOsc.frequency.exponentialRampToValueAtTime(750, now + 0.015);
-
-    tickGain.gain.setValueAtTime(0.0001, now);
-    tickGain.gain.linearRampToValueAtTime(0.045, now + 0.002);
-    tickGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.018);
-
-    tickOsc.connect(tickGain);
-    tickGain.connect(filter);
-    tickOsc.start(now);
-    tickOsc.stop(now + 0.022);
+    osc.stop(now + 0.07);
   } catch {
     // Ignore Web Audio errors on restricted browsers
   }
