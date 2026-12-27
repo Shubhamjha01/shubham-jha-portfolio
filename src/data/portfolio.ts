@@ -78,9 +78,9 @@ export const PROJECTS: Record<ProjectCategory, ProjectItem[]> = {
       title: 'Unified Pricing Platform',
       company: 'LinkedIn',
       summary:
-        'Early-adopter Power Apps Code Apps platform powering ~$1.5B in annual LinkedIn Marketing renewals and JBAs for 800-900 global reps, saving 3,000+ hours/year.',
+        'Early-adopter Power Apps Code Apps platform built with GitHub Copilot CLI, featuring human-in-the-loop Salesforce case creation for ~$1.5B in annual renewals and JBAs (800-900 reps, 3,000+ hrs/yr saved).',
       metric: '$1.5B Deal Flow · 3,000+ Hrs/Yr',
-      tags: ['Power Apps Code Apps', 'Dataverse', 'Copilot Studio'],
+      tags: ['Power Apps Code Apps', 'Salesforce API', 'GitHub Copilot CLI'],
       architecture: [
         {
           label: 'Custom Connectors',
@@ -92,39 +92,40 @@ export const PROJECTS: Record<ProjectCategory, ProjectItem[]> = {
           label: 'Dataverse + Code Apps',
           stage: 'Platform',
           detail:
-            'Full application built on newly launched Power Apps Code Apps backed by Dataverse tables, adaptive rate cards, and RBAC.',
+            'Built 0→1 in 3 months using Power Apps Code Apps, GitHub Copilot CLI, Dataverse tables, adaptive rate cards, and RBAC.',
         },
         {
-          label: 'Teams Support Funnel',
-          stage: 'Triage',
+          label: 'Salesforce Case + HITL',
+          stage: 'Approve',
           detail:
-            'In-app bug and issue pipeline routing user requests directly into the support team Microsoft Teams channel.',
+            'Salesforce API integration auto-creates a Salesforce case on JBA quote/deal creation, alerting Deal Desk for human-in-the-loop approval.',
         },
         {
-          label: 'Copilot Studio Agent',
-          stage: 'Resolve',
+          label: 'Teams + Copilot Agent',
+          stage: 'Support',
           detail:
-            'Teams-embedded Copilot Studio support agent helping the team debug urgent production issues fast.',
+            'In-app Teams support funnel paired with a Copilot Studio agent to debug urgent production issues fast.',
         },
       ],
       before:
         'Disconnected workflows across Pricing, Deal Desk, and Sales reps with 3,000+ hours of manual effort each year.',
       after:
-        'Unified launchpad for 800-900 global reps handling ~$1.5B in annual renewals and JBAs with built-in Teams + Copilot support.',
+        'Unified launchpad for 800-900 global reps handling ~$1.5B in renewals and JBAs with automated Salesforce case creation and Teams + Copilot support.',
       problem:
-        'LinkedIn Pricing, Deal Desk, and Sales reps operated across fragmented tools to build yearly renewals and Joint Business Agreements (JBAs) for Marketing Services, costing thousands of manual hours.',
+        'LinkedIn Pricing, Deal Desk, and Sales reps operated across fragmented tools to build yearly renewals and Joint Business Agreements (JBAs), costing thousands of manual hours and slowing Deal Desk handoffs.',
       approach:
-        'Shipped 0→1 in 3 months using Power Apps Code Apps, Dataverse tables, and custom connectors to LinkedIn internal databases (historical spend, growth rates). Added an in-app support funnel into Microsoft Teams paired with a Copilot Studio debugging agent.',
+        'Shipped 0→1 in 3 months by leveraging AI tools like GitHub Copilot CLI alongside Power Apps Code Apps, Dataverse, and custom connectors. Added a Salesforce API integration for human-in-the-loop Salesforce case creation when a JBA quote or deal is submitted, plus an in-app Teams support funnel and Copilot Studio agent.',
       impact:
-        'Supports ~$1.5B in annual revenue across 800-900 global representatives, saves 3,000+ hours annually, and unifies Pricing, Deal Desk, and Sales on one platform.',
+        'Supports ~$1.5B in annual revenue across 800-900 global representatives, saves 3,000+ hours annually, and unifies Pricing, Deal Desk, and Sales on one launchpad.',
       stack: [
         'Power Apps Code Apps',
         'Dataverse',
+        'Salesforce API',
         'Custom Connectors',
+        'GitHub Copilot CLI',
         'Microsoft Copilot Studio',
         'Microsoft Teams',
         'Power Automate',
-        'GitHub Copilot CLI',
         'RBAC',
       ],
     },
@@ -145,7 +146,7 @@ export const PROJECTS: Record<ProjectCategory, ProjectItem[]> = {
         {
           label: 'Azure Function App',
           stage: 'Compute',
-          detail: 'Serverless reconciliation engine comparing D365 and SFDC entitlements at scale.',
+          detail: 'Serverless reconciliation engine comparing D365 and Salesforce entitlements at scale.',
         },
         {
           label: 'Anomaly Guardrail',
@@ -159,7 +160,7 @@ export const PROJECTS: Record<ProjectCategory, ProjectItem[]> = {
         },
       ],
       before:
-        'Manual reconciliation across D365 & SFDC taking ~4 hrs/account with leakage blind spots.',
+        'Manual reconciliation across D365 & Salesforce taking ~4 hrs/account with leakage blind spots.',
       after:
         'Automated exception-driven guardrails across ~56,000 accounts protecting $50M TAM.',
       problem:
@@ -168,7 +169,7 @@ export const PROJECTS: Record<ProjectCategory, ProjectItem[]> = {
         'Designed an automated guardrail pipeline bridging D365 and Salesforce records with exception-driven review workflows and automatic anomaly alerts.',
       impact:
         'Protected ~$50M in Total Addressable Market (TAM) across ~56,000 key accounts while saving ~4 hours per account review cycle.',
-      stack: ['Dynamics 365', 'Salesforce (SFDC)', 'Power Automate', 'Azure Function Apps', 'SQL'],
+      stack: ['Dynamics 365', 'Salesforce', 'Power Automate', 'Azure Function Apps', 'SQL'],
     },
     {
       id: 'healthcare-rpa-ehr',
@@ -396,7 +397,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     logoType: 'linkedin',
     metrics: ['$1.5B Deal Flow', '3,000+ Hrs/Yr Saved', '$50M TAM Protected', '56K Accounts'],
     highlights: [
-      'Shipped the Unified Pricing Platform 0→1 in 3 months on Power Apps Code Apps, Dataverse, and custom connectors, supporting ~$1.5B in annual renewals/JBAs for 800-900 global reps (3,000+ hrs/yr saved) with a Teams + Copilot Studio support funnel.',
+      'Shipped the Unified Pricing Platform 0→1 in 3 months using Power Apps Code Apps, GitHub Copilot CLI, Dataverse, custom connectors, and Salesforce API human-in-the-loop case creation, supporting ~$1.5B in annual renewals/JBAs for 800-900 global reps (3,000+ hrs/yr saved).',
       'Built Revenue Leakage Guardrails across ~56,000 accounts protecting $50M TAM and saving ~4 hrs/account.',
     ],
   },
@@ -465,7 +466,7 @@ export const TECH_STACK: StackGroup[] = [
   {
     label: 'Enterprise Platforms & Infrastructure',
     items: [
-      'Salesforce (SFDC)',
+      'Salesforce',
       'Dynamics 365 (D365)',
       'Azure Function Apps',
       'Airflow DAGs',
@@ -514,8 +515,8 @@ export function generateActivityGrid(cols = 30, rows = 7): ActivityCell[] {
 export function getAskResponse(query: string): string {
   const q = query.toLowerCase();
 
-  if (q.includes('linkedin') || q.includes('pricing') || q.includes('d365') || q.includes('tam')) {
-    return `At <strong>LinkedIn</strong> (GTM Ops / Central Ops Tech, Bengaluru), Shubham built the <strong>Unified Pricing Platform</strong> 0→1 in 3 months using Power Apps Code Apps, Dataverse, custom connectors, and a Teams + Copilot Studio support agent, supporting ~$1.5B in annual renewals/JBAs for 800-900 global reps (3,000+ hrs/yr saved). He also built the <strong>D365 &amp; Salesforce Revenue Leakage Guardrail</strong> across ~56,000 accounts (~$50M TAM protected, ~4 hrs saved/account).`;
+  if (q.includes('linkedin') || q.includes('pricing') || q.includes('d365') || q.includes('tam') || q.includes('salesforce')) {
+    return `At <strong>LinkedIn</strong> (GTM Ops / Central Ops Tech, Bengaluru), Shubham built the <strong>Unified Pricing Platform</strong> 0→1 in 3 months using Power Apps Code Apps, GitHub Copilot CLI, Dataverse, custom connectors, Salesforce API human-in-the-loop case creation, and a Teams + Copilot Studio support agent, supporting ~$1.5B in annual renewals/JBAs for 800-900 global reps (3,000+ hrs/yr saved). He also built the <strong>D365 &amp; Salesforce Revenue Leakage Guardrail</strong> across ~56,000 accounts (~$50M TAM protected, ~4 hrs saved/account).`;
   }
 
   if (
@@ -552,7 +553,7 @@ export function getAskResponse(query: string): string {
   }
 
   return `<ul class="list-disc pl-4 space-y-1.5">
-    <li><strong>$50M TAM Protected</strong> at LinkedIn across ~56,000 accounts via automated D365 ⇄ SFDC guardrails (saving ~4 hrs/account).</li>
+    <li><strong>$50M TAM Protected</strong> at LinkedIn across ~56,000 accounts via automated D365 ⇄ Salesforce guardrails (saving ~4 hrs/account).</li>
     <li><strong>~35 FTE Value</strong> at R1 RCM via 24x7 EHR Chart Acquisition (96K/qtr) &amp; Identity bots (1.4K/day, &gt;96% success).</li>
     <li><strong>Weeks → 2-3 Hours</strong> document assembly compression at Infosys + SRE toil reduction at Kenvue.</li>
   </ul>`;
