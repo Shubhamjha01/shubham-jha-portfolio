@@ -134,44 +134,45 @@ export const PROJECTS: Record<ProjectCategory, ProjectItem[]> = {
       title: 'Revenue Leakage Guardrail',
       company: 'LinkedIn',
       summary:
-        'Pure-play Dynamics 365 lifecycle automation across ~56,000 accounts, automating Month 10 opportunity creation and Month 12 notifications + case creation.',
+        'Pure-play Dynamics 365 lifecycle automation across ~56,000 accounts with a custom utilization connector pre-populating Month 10 opportunities and Month 12 cases.',
       metric: '$50M TAM Protected · 4h Saved/Acct',
-      tags: ['Dynamics 365', 'Power Automate', 'Azure Functions'],
+      tags: ['Dynamics 365', 'Custom Connectors', 'Power Automate'],
       architecture: [
         {
-          label: '56K Accounts',
-          stage: 'Track',
-          detail: 'Monitors ~56,000 enterprise accounts for upcoming annual renewals and true-ups.',
+          label: 'Utilization Connector',
+          stage: 'Fetch',
+          detail:
+            'Custom connector pulling account utilization metrics from backend data tables across ~56,000 accounts.',
         },
         {
           label: 'Month 10: D365 Opp',
           stage: 'Create',
           detail:
-            'Automatically creates renewal/true-up opportunities in Dynamics 365 and notifies the account rep.',
+            'Auto-creates renewal/true-up opportunities in Dynamics 365 pre-populated with utilization data and notifies the rep.',
         },
         {
           label: 'Month 12: Alerts + Case',
           stage: 'Escalate',
           detail:
-            'Sends Month 12 follow-up alerts and auto-creates Dynamics 365 cases for renewal, upsell, or non-renewal.',
+            'Sends Month 12 alerts and auto-creates Dynamics 365 cases pre-filled with utilization metrics for renewal or upsell.',
         },
         {
           label: '$50M TAM Protected',
           stage: 'Outcome',
-          detail: 'Zero manual Dynamics steps for reps, saving ~4 hours per account.',
+          detail: 'Zero manual lookups across systems, saving ~4 hours per account.',
         },
       ],
       before:
-        'Reps juggling hundreds of accounts had to manually track renewals/true-ups, create Dynamics opportunities, follow up, and open Month 12 cases (~4 hrs/account).',
+        'Reps had to track renewals across hundreds of accounts, jump between multiple systems for utilization metrics, and manually create Dynamics opportunities and Month 12 cases (~4 hrs/account).',
       after:
-        'End-to-end Dynamics 365 automation handling Month 10 opportunities, Month 12 alerts, and case creation across ~56,000 accounts.',
+        'End-to-end Dynamics 365 automation pre-populating utilization metrics into Month 10 opportunities and Month 12 cases across ~56,000 accounts.',
       problem:
-        'Sales reps manage hundreds or thousands of accounts each quarter and easily lose track of upcoming renewals or true-ups. Previously, they had to manually create opportunities in Dynamics 365, follow up with customers, and open a Month 12 case for renewals or upsells.',
+        'Sales reps manage hundreds or thousands of accounts each quarter and lose track of renewals or true-ups. Previously, they had to pull utilization metrics from multiple backend systems and manually create Dynamics opportunities and Month 12 cases.',
       approach:
-        'Built an end-to-end Dynamics 365 automation pipeline that tracks renewal/true-up timelines across ~56,000 accounts, automatically creates Dynamics opportunities at Month 10, triggers Month 12 notifications, and creates Dynamics cases without any manual rep intervention.',
+        'Built a custom connector to fetch account utilization metrics from backend data tables and integrated it into an end-to-end Dynamics 365 pipeline. At Month 10, it auto-creates pre-populated opportunities; at Month 12, it triggers alerts and creates pre-filled Dynamics cases.',
       impact:
-        'Protected ~$50M in Total Addressable Market (TAM) across ~56,000 key accounts while eliminating manual Dynamics work and saving ~4 hours per account.',
-      stack: ['Dynamics 365', 'Power Automate', 'Azure Function Apps', 'SQL'],
+        'Protected ~$50M in Total Addressable Market (TAM) across ~56,000 key accounts while eliminating multi-system lookups and saving ~4 hours per account.',
+      stack: ['Dynamics 365', 'Custom Connectors', 'Power Automate', 'Azure Function Apps', 'SQL'],
     },
     {
       id: 'healthcare-rpa-ehr',
