@@ -45,7 +45,7 @@ export const PROFILE = {
   badge: 'AI & Automation Engineer · LinkedIn, Bengaluru',
   email: 'work@shubhamjha.dev',
   linkedinUrl: 'https://www.linkedin.com/in/shubhamjha19/',
-  githubUrl: 'https://github.com',
+  githubUrl: 'https://github.com/Shubhamjha01',
   careerStartYear: 2018,
   careerStartMonthIndex: 7, // August (0-indexed)
 };
