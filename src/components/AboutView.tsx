@@ -16,7 +16,7 @@ function CompanyBadge({ logoType }: { logoType: ExperienceItem['logoType'] }) {
   if (logoType === 'linkedin') {
     return (
       <span
-        className="w-10 h-10 shrink-0 rounded-lg bg-[#0A66C2] flex items-center justify-center text-white shadow-sm mt-0.5 overflow-hidden"
+        className="relative z-10 w-10 h-10 shrink-0 rounded-lg bg-[#0A66C2] flex items-center justify-center text-white shadow-sm mt-0.5 overflow-hidden ring-4 ring-paper dark:ring-darkBg"
         aria-hidden="true"
       >
         <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
@@ -29,7 +29,7 @@ function CompanyBadge({ logoType }: { logoType: ExperienceItem['logoType'] }) {
   if (logoType === 'kenvue') {
     return (
       <span
-        className="w-10 h-10 shrink-0 rounded-lg bg-[#36D49E] flex items-center justify-center text-[#0B1215] shadow-sm mt-0.5 overflow-hidden"
+        className="relative z-10 w-10 h-10 shrink-0 rounded-lg bg-[#36D49E] flex items-center justify-center text-[#0B1215] shadow-sm mt-0.5 overflow-hidden ring-4 ring-paper dark:ring-darkBg"
         aria-hidden="true"
       >
         <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
@@ -42,7 +42,7 @@ function CompanyBadge({ logoType }: { logoType: ExperienceItem['logoType'] }) {
   if (logoType === 'r1') {
     return (
       <span
-        className="w-10 h-10 shrink-0 rounded-lg bg-[#0057FF] flex items-center justify-center text-white shadow-sm mt-0.5 overflow-hidden"
+        className="relative z-10 w-10 h-10 shrink-0 rounded-lg bg-[#0057FF] flex items-center justify-center text-white shadow-sm mt-0.5 overflow-hidden ring-4 ring-paper dark:ring-darkBg"
         aria-hidden="true"
       >
         <svg className="w-7 h-7" viewBox="0 0 32 32" fill="none">
@@ -58,7 +58,7 @@ function CompanyBadge({ logoType }: { logoType: ExperienceItem['logoType'] }) {
 
   return (
     <span
-      className="w-10 h-10 shrink-0 rounded-lg border border-hairline dark:border-darkBorder bg-white flex items-center justify-center text-[#007CC3] shadow-sm mt-0.5 overflow-hidden px-1"
+      className="relative z-10 w-10 h-10 shrink-0 rounded-lg border border-hairline dark:border-darkBorder bg-white flex items-center justify-center text-[#007CC3] shadow-sm mt-0.5 overflow-hidden px-1 ring-4 ring-paper dark:ring-darkBg"
       aria-hidden="true"
     >
       <span className="font-display text-[9px] font-bold tracking-tight leading-none">
@@ -79,15 +79,15 @@ export function AboutView({ onCopyEmail }: AboutViewProps) {
           <img
             src="/avatar.jpg"
             alt={PROFILE.name}
-            className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover ring-2 ring-emerald-500/25 shadow-md shrink-0"
+            className="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover ring-2 ring-emerald-500/30 shadow-md shrink-0"
           />
           <div className="space-y-2.5">
             <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-ink dark:text-white leading-[1.1]">
               About me.
             </h1>
             <p className="text-base sm:text-lg text-slateMuted dark:text-zinc-400 leading-relaxed">
-              Engineer, builder, and systems thinker focused on turning messy enterprise operations
-              into calm, scalable automation.
+              Automation engineer in Bengaluru building internal platforms, RPA pipelines, and AI
+              workflows.
             </p>
           </div>
         </div>
@@ -102,23 +102,22 @@ export function AboutView({ onCopyEmail }: AboutViewProps) {
               <span className="px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-medium">
                 {experience.long}
               </span>
-              , I&apos;ve focused on enterprise automation, AI agent development, low-code
-              platforms, and Site Reliability Engineering (SRE).
+              , I&apos;ve built enterprise automation, AI agents, low-code tools, and SRE
+              toil-reduction systems.
             </p>
             <p>
-              My work sits at the intersection of business operations and pragmatic
-              engineering—designing and shipping internal automations and AI programs across GTM
-              pricing, healthcare revenue cycle (96K+ charts/quarter), and SRE toil reduction.
-              Recent highlights include building LinkedIn&apos;s{' '}
+              Most of my work involves taking slow, manual business processes and turning them into
+              reliable software across GTM pricing, healthcare revenue cycle (96K+ charts/quarter),
+              and SRE. Recently I shipped LinkedIn&apos;s{' '}
               <span className="text-ink dark:text-white font-medium">
                 Unified Pricing Platform
               </span>{' '}
-              over a 3-month cycle and engineering an automated{' '}
+              in 3 months and built an automated{' '}
               <span className="text-ink dark:text-white font-medium">
                 D365 &amp; Salesforce integration
               </span>{' '}
-              spanning ~56,000 accounts to protect a $50M TAM while saving 4 hours of manual review
-              per account.
+              across ~56,000 accounts to protect a $50M TAM while saving 4 hours of manual review per
+              account.
             </p>
             <p className="text-sm sm:text-base pt-3 border-t border-hairline/70 dark:border-darkBorder/70">
               <span className="font-mono text-[11px] uppercase tracking-wider text-ink dark:text-zinc-300 mr-2">
@@ -146,7 +145,7 @@ export function AboutView({ onCopyEmail }: AboutViewProps) {
                 Copy Email
               </button>
               <a
-                href={`mailto:${PROFILE.email}?subject=Portfolio%20Inquiry%20%E2%80%94%20Shubham%20Jha`}
+                href={`mailto:${PROFILE.email}?subject=Portfolio%20Inquiry%20-%20Shubham%20Jha`}
                 className="px-4 py-2 rounded-full border border-hairline dark:border-darkBorder bg-white dark:bg-darkCard text-xs font-medium text-slateMuted dark:text-zinc-300 hover:text-ink dark:hover:text-white transition-colors"
               >
                 Open Mail App ↗
@@ -202,22 +201,29 @@ export function AboutView({ onCopyEmail }: AboutViewProps) {
           </h2>
         </div>
 
-        <div className="border-t border-hairline dark:border-darkBorder divide-y divide-hairline dark:divide-darkBorder">
+        <div className="relative border-t border-hairline dark:border-darkBorder divide-y divide-hairline dark:divide-darkBorder">
+          {/* Vertical timeline connector */}
+          <div
+            className="hidden sm:block absolute left-5 top-8 bottom-8 w-px bg-hairline dark:bg-darkBorder"
+            aria-hidden="true"
+          />
+
           {EXPERIENCE.map((item) => (
             <div
               key={item.id}
-              className="py-5 sm:py-6 flex flex-col sm:grid sm:grid-cols-[1fr_200px] sm:items-start justify-between gap-3 sm:gap-6"
+              className="py-5 sm:py-6 flex flex-col sm:grid sm:grid-cols-[1fr_190px] sm:items-start justify-between gap-3 sm:gap-6"
             >
               <div className="flex items-start gap-3.5">
                 <CompanyBadge logoType={item.logoType} />
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <h3 className="font-display font-semibold text-base sm:text-lg text-ink dark:text-white">
                         {item.company}
                       </h3>
                       {item.current && (
-                        <span className="px-2 py-0.5 rounded-full font-mono text-[10px] font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full font-mono text-[10px] font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                           Current
                         </span>
                       )}
@@ -225,6 +231,18 @@ export function AboutView({ onCopyEmail }: AboutViewProps) {
                     <p className="text-sm font-medium text-ink/80 dark:text-zinc-300">
                       {item.role}
                     </p>
+                  </div>
+
+                  {/* Scannable Metric Pills */}
+                  <div className="flex flex-wrap gap-1.5">
+                    {item.metrics.map((metric) => (
+                      <span
+                        key={metric}
+                        className="px-2 py-0.5 rounded-md font-mono text-[10px] font-medium bg-white dark:bg-darkCard border border-hairline dark:border-darkBorder text-ink/80 dark:text-zinc-300"
+                      >
+                        {metric}
+                      </span>
+                    ))}
                   </div>
 
                   <ul className="space-y-1.5 text-sm text-slateMuted dark:text-zinc-400 list-disc pl-4">

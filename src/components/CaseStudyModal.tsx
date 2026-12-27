@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { X } from 'lucide-react';
+import { ExternalLink, Play, Square, X } from 'lucide-react';
 import { ProjectItem } from '../data/portfolio';
 
 interface CaseStudyModalProps {
@@ -9,14 +9,39 @@ interface CaseStudyModalProps {
 
 export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
   const [selectedStep, setSelectedStep] = useState(0);
+  const [isSimulating, setIsSimulating] = useState(false);
 
   useEffect(() => {
     setSelectedStep(0);
+    setIsSimulating(false);
   }, [project?.id]);
+
+  useEffect(() => {
+    if (!isSimulating || !project) return;
+    const timer = window.setInterval(() => {
+      setSelectedStep((prev) => {
+        if (prev >= project.architecture.length - 1) {
+          setIsSimulating(false);
+          return prev;
+        }
+        return prev + 1;
+      });
+    }, 850);
+    return () => window.clearInterval(timer);
+  }, [isSimulating, project]);
 
   if (!project) return null;
 
   const activeNode = project.architecture[selectedStep] ?? project.architecture[0];
+
+  const handleToggleSimulation = () => {
+    if (isSimulating) {
+      setIsSimulating(false);
+    } else {
+      setSelectedStep(0);
+      setIsSimulating(true);
+    }
+  };
 
   return (
     <div
@@ -50,6 +75,16 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
               <span className="px-2.5 py-0.5 rounded-full font-mono text-[11px] font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
                 {project.metric}
               </span>
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-mono text-[11px] font-medium bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 hover:bg-indigo-500/20 transition-colors"
+                >
+                  Live App <ExternalLink className="w-3 h-3" />
+                </a>
+              )}
             </div>
             <h3
               id="modalTitle"
@@ -64,13 +99,27 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
 
           {/* Interactive System Architecture Pipeline */}
           <div className="p-4 rounded-xl bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder space-y-3">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h4 className="font-mono text-[11px] uppercase tracking-wider text-slateMuted dark:text-zinc-500">
                 System Architecture Flow
               </h4>
-              <span className="font-mono text-[10px] text-emerald-700 dark:text-emerald-400">
-                Click a node to inspect
-              </span>
+              <button
+                type="button"
+                onClick={handleToggleSimulation}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono text-[10px] font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25 hover:bg-emerald-500/20 transition-colors"
+              >
+                {isSimulating ? (
+                  <>
+                    <Square className="w-2.5 h-2.5 fill-current" />
+                    Stop
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-2.5 h-2.5 fill-current" />
+                    Simulate Run
+                  </>
+                )}
+              </button>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
@@ -80,13 +129,19 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
                   <div key={step.label} className="flex items-center gap-2">
                     <button
                       type="button"
-                      onClick={() => setSelectedStep(idx)}
-                      className={`px-2.5 py-1 rounded-lg border transition-all cursor-pointer ${
+                      onClick={() => {
+                        setIsSimulating(false);
+                        setSelectedStep(idx);
+                      }}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border transition-all cursor-pointer ${
                         isActive
                           ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-800 dark:text-emerald-300 shadow-sm'
                           : 'bg-white dark:bg-darkCard border-hairline dark:border-darkBorder text-ink dark:text-zinc-200 hover:border-emerald-500/35'
                       }`}
                     >
+                      {isActive && isSimulating && (
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
+                      )}
                       {step.label}
                     </button>
                     {idx < project.architecture.length - 1 && (

@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { MouseEvent, useMemo, useState } from 'react';
+import { ExternalLink } from 'lucide-react';
 import {
   PROFILE,
   PROJECTS,
@@ -22,6 +23,8 @@ const LEVEL_CLASSES: Record<0 | 1 | 2 | 3 | 4, string> = {
   4: 'bg-emerald-700 dark:bg-emerald-400',
 };
 
+const MONTH_LABELS = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
 export function WorkView({ onOpenProject, onSwitchView }: WorkViewProps) {
   const [category, setCategory] = useState<ProjectCategory>('work');
   const [pingCount, setPingCount] = useState(0);
@@ -34,6 +37,12 @@ export function WorkView({ onOpenProject, onSwitchView }: WorkViewProps) {
   const experience = useMemo(() => getExperienceDuration(), []);
   const activityCells = useMemo(() => generateActivityGrid(30, 7), []);
   const projects = PROJECTS[category];
+
+  const handleCardMouseMove = (e: MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  };
 
   return (
     <div className="space-y-14 sm:space-y-18 fade-in-up">
@@ -54,7 +63,7 @@ export function WorkView({ onOpenProject, onSwitchView }: WorkViewProps) {
             Selected work.
           </h1>
           <p className="text-base sm:text-lg text-slateMuted dark:text-zinc-400 leading-relaxed">
-            Automation systems and AI products I've built across pricing, enterprise ops,
+            Automation systems and AI products I&apos;ve built across pricing, enterprise ops,
             healthcare RPA, and SRE.
           </p>
         </div>
@@ -146,6 +155,7 @@ export function WorkView({ onOpenProject, onSwitchView }: WorkViewProps) {
             <article
               key={item.id}
               onClick={() => onOpenProject(category, item)}
+              onMouseMove={handleCardMouseMove}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
@@ -154,7 +164,7 @@ export function WorkView({ onOpenProject, onSwitchView }: WorkViewProps) {
                   onOpenProject(category, item);
                 }
               }}
-              className="project-card fade-in-up group cursor-pointer rounded-2xl border border-hairline dark:border-darkBorder bg-white dark:bg-darkCard p-6 sm:p-7 flex flex-col justify-between gap-6 focus:outline-none focus:ring-2 focus:ring-ink/20 dark:focus:ring-white/20"
+              className="project-card fade-in-up group cursor-pointer rounded-2xl border border-hairline dark:border-darkBorder bg-white dark:bg-darkCard p-6 sm:p-7 flex flex-col justify-between gap-5 focus:outline-none focus:ring-2 focus:ring-ink/20 dark:focus:ring-white/20"
               style={{ animationDelay: `${idx * 60}ms` }}
             >
               <div className="space-y-4">
@@ -162,9 +172,22 @@ export function WorkView({ onOpenProject, onSwitchView }: WorkViewProps) {
                   <span className="font-mono text-xs text-slateMuted dark:text-zinc-400">
                     {item.company}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full font-mono text-[11px] font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
-                    {item.metric}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    {item.liveUrl && (
+                      <a
+                        href={item.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-mono text-[11px] font-medium bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 hover:bg-indigo-500/20 transition-colors"
+                      >
+                        Live App <ExternalLink className="w-2.5 h-2.5" />
+                      </a>
+                    )}
+                    <span className="px-2.5 py-0.5 rounded-full font-mono text-[11px] font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                      {item.metric}
+                    </span>
+                  </div>
                 </div>
 
                 <div className="space-y-2">
@@ -175,6 +198,11 @@ export function WorkView({ onOpenProject, onSwitchView }: WorkViewProps) {
                     {item.summary}
                   </p>
                 </div>
+
+                {/* Compact 1-line pipeline preview */}
+                <p className="font-mono text-[10px] text-slateMuted/80 dark:text-zinc-500 truncate pt-1">
+                  {item.architecture.map((step) => step.label).join(' → ')}
+                </p>
               </div>
 
               <div className="pt-4 border-t border-hairline/70 dark:border-darkBorder/70 flex items-center justify-between gap-3">
@@ -228,32 +256,54 @@ export function WorkView({ onOpenProject, onSwitchView }: WorkViewProps) {
           )}
 
           <div className="overflow-x-auto pb-2">
-            <div className="inline-grid grid-rows-7 grid-flow-col gap-1.5">
-              {activityCells.map((cell) => (
-                <button
-                  key={cell.id}
-                  type="button"
-                  aria-label={`${cell.note} (${cell.weeksAgo}w ago)`}
-                  className={`pixel-cell w-3 h-3 rounded-[3px] cursor-pointer ${
-                    LEVEL_CLASSES[cell.level]
-                  } ${poppedId === cell.id ? 'pixel-pop' : ''}`}
-                  onMouseEnter={(e) => {
-                    const rect = e.currentTarget.getBoundingClientRect();
-                    setTooltip({
-                      text: `${cell.note} · ${cell.weeksAgo}w ago`,
-                      x: rect.left + rect.width / 2,
-                      y: rect.top - 10,
-                    });
-                  }}
-                  onMouseLeave={() => setTooltip(null)}
-                  onClick={() => {
-                    setPingCount((c) => c + 1);
-                    setLastPingMsg(`Pinged: ${cell.note} (${cell.weeksAgo}w ago)`);
-                    setPoppedId(null);
-                    requestAnimationFrame(() => setPoppedId(cell.id));
-                  }}
-                />
-              ))}
+            <div className="inline-flex flex-col gap-1.5">
+              {/* Month Axis Labels */}
+              <div className="pl-8 grid grid-cols-6 font-mono text-[10px] text-slateMuted dark:text-zinc-500">
+                {MONTH_LABELS.map((month) => (
+                  <span key={month}>{month}</span>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-2">
+                {/* Day Axis Labels */}
+                <div className="grid grid-rows-7 gap-1.5 font-mono text-[9px] text-slateMuted dark:text-zinc-500 w-6 text-right pr-1 select-none">
+                  <span className="h-3 leading-3" />
+                  <span className="h-3 leading-3">Mon</span>
+                  <span className="h-3 leading-3" />
+                  <span className="h-3 leading-3">Wed</span>
+                  <span className="h-3 leading-3" />
+                  <span className="h-3 leading-3">Fri</span>
+                  <span className="h-3 leading-3" />
+                </div>
+
+                <div className="inline-grid grid-rows-7 grid-flow-col gap-1.5">
+                  {activityCells.map((cell) => (
+                    <button
+                      key={cell.id}
+                      type="button"
+                      aria-label={`${cell.note} (${cell.weeksAgo}w ago)`}
+                      className={`pixel-cell w-3 h-3 rounded-[3px] cursor-pointer ${
+                        LEVEL_CLASSES[cell.level]
+                      } ${poppedId === cell.id ? 'pixel-pop' : ''}`}
+                      onMouseEnter={(e) => {
+                        const rect = e.currentTarget.getBoundingClientRect();
+                        setTooltip({
+                          text: `${cell.note} · ${cell.weeksAgo}w ago`,
+                          x: rect.left + rect.width / 2,
+                          y: rect.top - 10,
+                        });
+                      }}
+                      onMouseLeave={() => setTooltip(null)}
+                      onClick={() => {
+                        setPingCount((c) => c + 1);
+                        setLastPingMsg(`Pinged: ${cell.note} (${cell.weeksAgo}w ago)`);
+                        setPoppedId(null);
+                        requestAnimationFrame(() => setPoppedId(cell.id));
+                      }}
+                    />
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
 
