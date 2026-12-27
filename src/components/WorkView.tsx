@@ -63,8 +63,8 @@ export function WorkView({ onOpenProject, onSwitchView }: WorkViewProps) {
             Selected work.
           </h1>
           <p className="text-base sm:text-lg text-slateMuted dark:text-zinc-400 leading-relaxed">
-            Automation systems and AI products I&apos;ve built across pricing, enterprise ops,
-            healthcare RPA, and SRE.
+            Automation systems and AI products I&apos;ve built across LinkedIn&apos;s enterprise
+            Pricing, US Healthcare, and Global Consumer Health.
           </p>
         </div>
 
