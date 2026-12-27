@@ -25,24 +25,24 @@ export function playClickSound(enabled: boolean): void {
     const now = ctx.currentTime;
     const filter = ctx.createBiquadFilter();
     filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(900, now);
+    filter.frequency.setValueAtTime(520, now);
     filter.connect(ctx.destination);
 
-    // Soft, warm sine tap with gentle pitch drop and low gain
+    // Ultra-soft, warm muted tap
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(480, now);
-    osc.frequency.exponentialRampToValueAtTime(300, now + 0.045);
+    osc.frequency.setValueAtTime(320, now);
+    osc.frequency.exponentialRampToValueAtTime(210, now + 0.055);
 
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(0.045, now + 0.006);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+    gain.gain.linearRampToValueAtTime(0.018, now + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.075);
 
     osc.connect(gain);
     gain.connect(filter);
     osc.start(now);
-    osc.stop(now + 0.07);
+    osc.stop(now + 0.08);
   } catch {
     // Ignore Web Audio errors on restricted browsers
   }
