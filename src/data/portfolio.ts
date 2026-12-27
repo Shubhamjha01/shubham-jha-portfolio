@@ -78,46 +78,53 @@ export const PROJECTS: Record<ProjectCategory, ProjectItem[]> = {
       title: 'Unified Pricing Platform',
       company: 'LinkedIn',
       summary:
-        'Built and launched over a 3-month cycle using Power Apps, Dataverse, and GitHub Copilot CLI with adaptive rate cards and RBAC.',
-      metric: '3 Months 0→1',
-      tags: ['Power Apps', 'Dataverse', 'SFDC / D365'],
+        'Early-adopter Power Apps Code Apps platform powering ~$1.5B in annual LinkedIn Marketing renewals and JBAs for 800-900 global reps, saving 3,000+ hours/year.',
+      metric: '$1.5B Deal Flow · 3,000+ Hrs/Yr',
+      tags: ['Power Apps Code Apps', 'Dataverse', 'Copilot Studio'],
       architecture: [
         {
-          label: 'SFDC ⇄ D365 APIs',
+          label: 'Custom Connectors',
           stage: 'Ingest',
-          detail: 'Bi-directional sync of account, opportunity, and pricing tier metadata across CRMs.',
+          detail:
+            'Custom connectors pulling historical spend, account growth rates, and deal metadata from LinkedIn internal databases.',
         },
         {
-          label: 'Dataverse',
-          stage: 'State',
-          detail: 'Normalized relational schema storing rate cards, approval histories, and audit logs.',
+          label: 'Dataverse + Code Apps',
+          stage: 'Platform',
+          detail:
+            'Full application built on newly launched Power Apps Code Apps backed by Dataverse tables, adaptive rate cards, and RBAC.',
         },
         {
-          label: 'Power Automate',
-          stage: 'Orchestrate',
-          detail: 'Event-driven approval routing, validation checks, and exception notifications.',
+          label: 'Teams Support Funnel',
+          stage: 'Triage',
+          detail:
+            'In-app bug and issue pipeline routing user requests directly into the support team Microsoft Teams channel.',
         },
         {
-          label: 'Power Apps + RBAC',
-          stage: 'Surface',
-          detail: 'Role-gated workbench with real-time adaptive rate-card calculation.',
+          label: 'Copilot Studio Agent',
+          stage: 'Resolve',
+          detail:
+            'Teams-embedded Copilot Studio support agent helping the team debug urgent production issues fast.',
         },
       ],
-      before: 'Fragmented spreadsheets, manual CRM lookups, inconsistent rate-card enforcement.',
-      after: 'Single unified workbench shipped 0→1 in 3 months with adaptive rate cards & RBAC.',
+      before:
+        'Disconnected workflows across Pricing, Deal Desk, and Sales reps with 3,000+ hours of manual effort each year.',
+      after:
+        'Unified launchpad for 800-900 global reps handling ~$1.5B in annual renewals and JBAs with built-in Teams + Copilot support.',
       problem:
-        'Pricing operations relied on fragmented spreadsheets and disconnected CRM lookups, slowing approvals and risking inconsistent rate-card enforcement.',
+        'LinkedIn Pricing, Deal Desk, and Sales reps operated across fragmented tools to build yearly renewals and Joint Business Agreements (JBAs) for Marketing Services, costing thousands of manual hours.',
       approach:
-        'Built a unified Power Apps and Dataverse platform integrated directly with Salesforce (SFDC) and Dynamics 365 (D365) APIs, using GitHub Copilot CLI to speed up delivery and enforcing strict role-based access controls.',
+        'Shipped 0→1 in 3 months using Power Apps Code Apps, Dataverse tables, and custom connectors to LinkedIn internal databases (historical spend, growth rates). Added an in-app support funnel into Microsoft Teams paired with a Copilot Studio debugging agent.',
       impact:
-        'Shipped from 0 to 1 in 3 months, becoming the main internal workbench for Pricing operations with live adaptive rate cards.',
+        'Supports ~$1.5B in annual revenue across 800-900 global representatives, saves 3,000+ hours annually, and unifies Pricing, Deal Desk, and Sales on one platform.',
       stack: [
-        'Power Apps',
+        'Power Apps Code Apps',
         'Dataverse',
+        'Custom Connectors',
+        'Microsoft Copilot Studio',
+        'Microsoft Teams',
         'Power Automate',
         'GitHub Copilot CLI',
-        'SFDC API',
-        'D365 API',
         'RBAC',
       ],
     },
@@ -387,9 +394,9 @@ export const EXPERIENCE: ExperienceItem[] = [
     period: 'Feb 2026 - Present',
     current: true,
     logoType: 'linkedin',
-    metrics: ['$50M TAM Protected', '56K Accounts', '4 hrs Saved/Acct', '3-Mo 0→1'],
+    metrics: ['$1.5B Deal Flow', '3,000+ Hrs/Yr Saved', '$50M TAM Protected', '56K Accounts'],
     highlights: [
-      'Shipped the Unified Pricing Platform 0→1 in 3 months (Power Apps, Dataverse, SFDC/D365 APIs, RBAC).',
+      'Shipped the Unified Pricing Platform 0→1 in 3 months on Power Apps Code Apps, Dataverse, and custom connectors, supporting ~$1.5B in annual renewals/JBAs for 800-900 global reps (3,000+ hrs/yr saved) with a Teams + Copilot Studio support funnel.',
       'Built Revenue Leakage Guardrails across ~56,000 accounts protecting $50M TAM and saving ~4 hrs/account.',
     ],
   },
@@ -508,7 +515,7 @@ export function getAskResponse(query: string): string {
   const q = query.toLowerCase();
 
   if (q.includes('linkedin') || q.includes('pricing') || q.includes('d365') || q.includes('tam')) {
-    return `At <strong>LinkedIn</strong> (GTM Ops / Central Ops Tech, Bengaluru), Shubham built the <strong>Unified Pricing Platform</strong> 0→1 in 3 months (Power Apps, Dataverse, GitHub Copilot CLI) and built an automated <strong>D365 &amp; Salesforce Revenue Leakage Guardrail</strong> spanning ~56,000 accounts (~$50M TAM protected, ~4 hrs saved/account).`;
+    return `At <strong>LinkedIn</strong> (GTM Ops / Central Ops Tech, Bengaluru), Shubham built the <strong>Unified Pricing Platform</strong> 0→1 in 3 months using Power Apps Code Apps, Dataverse, custom connectors, and a Teams + Copilot Studio support agent, supporting ~$1.5B in annual renewals/JBAs for 800-900 global reps (3,000+ hrs/yr saved). He also built the <strong>D365 &amp; Salesforce Revenue Leakage Guardrail</strong> across ~56,000 accounts (~$50M TAM protected, ~4 hrs saved/account).`;
   }
 
   if (
