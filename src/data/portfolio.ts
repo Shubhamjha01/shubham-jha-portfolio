@@ -134,42 +134,44 @@ export const PROJECTS: Record<ProjectCategory, ProjectItem[]> = {
       title: 'Revenue Leakage Guardrail',
       company: 'LinkedIn',
       summary:
-        'Automated Dynamics 365 and Salesforce integration across ~56,000 key accounts to catch revenue leakage and cut manual review time.',
+        'Pure-play Dynamics 365 lifecycle automation across ~56,000 accounts, automating Month 10 opportunity creation and Month 12 notifications + case creation.',
       metric: '$50M TAM Protected · 4h Saved/Acct',
-      tags: ['Dynamics 365', 'Salesforce', 'Automation'],
+      tags: ['Dynamics 365', 'Power Automate', 'Azure Functions'],
       architecture: [
         {
           label: '56K Accounts',
-          stage: 'Scope',
-          detail: 'Continuous delta ingestion across ~56,000 enterprise key accounts.',
+          stage: 'Track',
+          detail: 'Monitors ~56,000 enterprise accounts for upcoming annual renewals and true-ups.',
         },
         {
-          label: 'Azure Function App',
-          stage: 'Compute',
-          detail: 'Serverless reconciliation engine comparing D365 and Salesforce entitlements at scale.',
+          label: 'Month 10: D365 Opp',
+          stage: 'Create',
+          detail:
+            'Automatically creates renewal/true-up opportunities in Dynamics 365 and notifies the account rep.',
         },
         {
-          label: 'Anomaly Guardrail',
-          stage: 'Validate',
-          detail: 'Rule-based mismatch detection flagging leakage risks before billing or renewal.',
+          label: 'Month 12: Alerts + Case',
+          stage: 'Escalate',
+          detail:
+            'Sends Month 12 follow-up alerts and auto-creates Dynamics 365 cases for renewal, upsell, or non-renewal.',
         },
         {
           label: '$50M TAM Protected',
           stage: 'Outcome',
-          detail: 'Exception-only review queue saving ~4 hours per account review cycle.',
+          detail: 'Zero manual Dynamics steps for reps, saving ~4 hours per account.',
         },
       ],
       before:
-        'Manual reconciliation across D365 & Salesforce taking ~4 hrs/account with leakage blind spots.',
+        'Reps juggling hundreds of accounts had to manually track renewals/true-ups, create Dynamics opportunities, follow up, and open Month 12 cases (~4 hrs/account).',
       after:
-        'Automated exception-driven guardrails across ~56,000 accounts protecting $50M TAM.',
+        'End-to-end Dynamics 365 automation handling Month 10 opportunities, Month 12 alerts, and case creation across ~56,000 accounts.',
       problem:
-        'Manual reconciliation between D365 and Salesforce across tens of thousands of enterprise accounts created blind spots and heavy review overhead.',
+        'Sales reps manage hundreds or thousands of accounts each quarter and easily lose track of upcoming renewals or true-ups. Previously, they had to manually create opportunities in Dynamics 365, follow up with customers, and open a Month 12 case for renewals or upsells.',
       approach:
-        'Designed an automated guardrail pipeline bridging D365 and Salesforce records with exception-driven review workflows and automatic anomaly alerts.',
+        'Built an end-to-end Dynamics 365 automation pipeline that tracks renewal/true-up timelines across ~56,000 accounts, automatically creates Dynamics opportunities at Month 10, triggers Month 12 notifications, and creates Dynamics cases without any manual rep intervention.',
       impact:
-        'Protected ~$50M in Total Addressable Market (TAM) across ~56,000 key accounts while saving ~4 hours per account review cycle.',
-      stack: ['Dynamics 365', 'Salesforce', 'Power Automate', 'Azure Function Apps', 'SQL'],
+        'Protected ~$50M in Total Addressable Market (TAM) across ~56,000 key accounts while eliminating manual Dynamics work and saving ~4 hours per account.',
+      stack: ['Dynamics 365', 'Power Automate', 'Azure Function Apps', 'SQL'],
     },
     {
       id: 'healthcare-rpa-ehr',
@@ -398,7 +400,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     metrics: ['$1.5B Deal Flow', '3,000+ Hrs/Yr Saved', '$50M TAM Protected', '56K Accounts'],
     highlights: [
       'Shipped the Unified Pricing Platform 0→1 in 3 months using Power Apps Code Apps, GitHub Copilot CLI, Dataverse, custom connectors, and Salesforce API human-in-the-loop case creation, supporting ~$1.5B in annual renewals/JBAs for 800-900 global reps (3,000+ hrs/yr saved).',
-      'Built Revenue Leakage Guardrails across ~56,000 accounts protecting $50M TAM and saving ~4 hrs/account.',
+      'Built Dynamics 365 Revenue Leakage Guardrails across ~56,000 accounts (Month 10 opportunity creation, Month 12 alerts + case creation), protecting $50M TAM and saving ~4 hrs/account.',
     ],
   },
   {
@@ -516,7 +518,7 @@ export function getAskResponse(query: string): string {
   const q = query.toLowerCase();
 
   if (q.includes('linkedin') || q.includes('pricing') || q.includes('d365') || q.includes('tam') || q.includes('salesforce')) {
-    return `At <strong>LinkedIn</strong> (GTM Ops / Central Ops Tech, Bengaluru), Shubham built the <strong>Unified Pricing Platform</strong> 0→1 in 3 months using Power Apps Code Apps, GitHub Copilot CLI, Dataverse, custom connectors, Salesforce API human-in-the-loop case creation, and a Teams + Copilot Studio support agent, supporting ~$1.5B in annual renewals/JBAs for 800-900 global reps (3,000+ hrs/yr saved). He also built the <strong>D365 &amp; Salesforce Revenue Leakage Guardrail</strong> across ~56,000 accounts (~$50M TAM protected, ~4 hrs saved/account).`;
+    return `At <strong>LinkedIn</strong> (GTM Ops / Central Ops Tech, Bengaluru), Shubham built the <strong>Unified Pricing Platform</strong> 0→1 in 3 months using Power Apps Code Apps, GitHub Copilot CLI, Dataverse, custom connectors, Salesforce API human-in-the-loop case creation, and a Teams + Copilot Studio support agent, supporting ~$1.5B in annual renewals/JBAs for 800-900 global reps (3,000+ hrs/yr saved). He also built a pure-play <strong>Dynamics 365 Revenue Leakage Guardrail</strong> across ~56,000 accounts automating Month 10 opportunity creation and Month 12 notifications + case creation (~$50M TAM protected, ~4 hrs saved/account).`;
   }
 
   if (
@@ -553,7 +555,7 @@ export function getAskResponse(query: string): string {
   }
 
   return `<ul class="list-disc pl-4 space-y-1.5">
-    <li><strong>$50M TAM Protected</strong> at LinkedIn across ~56,000 accounts via automated D365 ⇄ Salesforce guardrails (saving ~4 hrs/account).</li>
+    <li><strong>$50M TAM Protected</strong> at LinkedIn across ~56,000 accounts via automated Dynamics 365 renewal/true-up guardrails (saving ~4 hrs/account).</li>
     <li><strong>~35 FTE Value</strong> at R1 RCM via 24x7 EHR Chart Acquisition (96K/qtr) &amp; Identity bots (1.4K/day, &gt;96% success).</li>
     <li><strong>Weeks → 2-3 Hours</strong> document assembly compression at Infosys + SRE toil reduction at Kenvue.</li>
   </ul>`;

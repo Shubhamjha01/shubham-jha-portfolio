@@ -114,9 +114,9 @@ export function AboutView({ onCopyEmail }: AboutViewProps) {
               </span>{' '}
               in 3 months and built an automated{' '}
               <span className="text-ink dark:text-white font-medium">
-                D365 &amp; Salesforce integration
+                Dynamics 365 renewal &amp; true-up automation
               </span>{' '}
-              across ~56,000 accounts to protect a $50M TAM while saving 4 hours of manual review per
+              across ~56,000 accounts to protect a $50M TAM while saving 4 hours of manual work per
               account.
             </p>
             <p className="text-sm sm:text-base pt-3 border-t border-hairline/70 dark:border-darkBorder/70">
