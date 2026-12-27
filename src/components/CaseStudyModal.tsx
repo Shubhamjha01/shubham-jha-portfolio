@@ -13,7 +13,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
 
   useEffect(() => {
     setSelectedStep(0);
-    setIsSimulating(false);
+    setIsSimulating(Boolean(project));
   }, [project?.id]);
 
   useEffect(() => {

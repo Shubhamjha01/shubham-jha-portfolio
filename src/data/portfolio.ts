@@ -334,7 +334,7 @@ export const PROJECTS: Record<ProjectCategory, ProjectItem[]> = {
       impact:
         'Used regularly for monthly reviews to track savings rate, recurring expenses, and category trends.',
       stack: ['React', 'Tailwind CSS', 'Data Visualization', 'Render'],
-      liveUrl: 'https://dashboard.render.com',
+      liveUrl: 'https://shubham-finance.onrender.com/',
     },
     {
       id: 'ai-agents',
