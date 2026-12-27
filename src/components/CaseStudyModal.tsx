@@ -1,0 +1,177 @@
+import { useEffect, useState } from 'react';
+import { X } from 'lucide-react';
+import { ProjectItem } from '../data/portfolio';
+
+interface CaseStudyModalProps {
+  project: ProjectItem | null;
+  onClose: () => void;
+}
+
+export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
+  const [selectedStep, setSelectedStep] = useState(0);
+
+  useEffect(() => {
+    setSelectedStep(0);
+  }, [project?.id]);
+
+  if (!project) return null;
+
+  const activeNode = project.architecture[selectedStep] ?? project.architecture[0];
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <div
+        className="absolute inset-0 bg-black/45 backdrop-blur-sm transition-opacity"
+        onClick={onClose}
+      />
+
+      <div className="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border border-hairline dark:border-darkBorder bg-white dark:bg-darkCard p-6 sm:p-8 shadow-2xl fade-in-up">
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close modal"
+          className="absolute top-5 right-5 p-2 rounded-full border border-hairline dark:border-darkBorder text-slateMuted hover:text-ink dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+        >
+          <X className="w-4 h-4" />
+        </button>
+
+        <div className="space-y-6">
+          <div className="space-y-3 pr-10">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono text-xs text-slateMuted dark:text-zinc-400">
+                {project.company}
+              </span>
+              <span className="text-hairline dark:text-darkBorder">•</span>
+              <span className="px-2.5 py-0.5 rounded-full font-mono text-[11px] font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                {project.metric}
+              </span>
+            </div>
+            <h3
+              id="modalTitle"
+              className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink dark:text-white"
+            >
+              {project.title}
+            </h3>
+            <p className="text-sm sm:text-base text-slateMuted dark:text-zinc-400 leading-relaxed">
+              {project.summary}
+            </p>
+          </div>
+
+          {/* Interactive System Architecture Pipeline */}
+          <div className="p-4 rounded-xl bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h4 className="font-mono text-[11px] uppercase tracking-wider text-slateMuted dark:text-zinc-500">
+                System Architecture Flow
+              </h4>
+              <span className="font-mono text-[10px] text-emerald-700 dark:text-emerald-400">
+                Click a node to inspect
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+              {project.architecture.map((step, idx) => {
+                const isActive = idx === selectedStep;
+                return (
+                  <div key={step.label} className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedStep(idx)}
+                      className={`px-2.5 py-1 rounded-lg border transition-all cursor-pointer ${
+                        isActive
+                          ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-800 dark:text-emerald-300 shadow-sm'
+                          : 'bg-white dark:bg-darkCard border-hairline dark:border-darkBorder text-ink dark:text-zinc-200 hover:border-emerald-500/35'
+                      }`}
+                    >
+                      {step.label}
+                    </button>
+                    {idx < project.architecture.length - 1 && (
+                      <span className="text-emerald-600 dark:text-emerald-400 font-bold">→</span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {activeNode && (
+              <div className="pt-2 border-t border-hairline/70 dark:border-darkBorder/70 flex items-start gap-2.5 text-xs">
+                <span className="px-2 py-0.5 rounded font-mono text-[10px] uppercase bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 shrink-0">
+                  {activeNode.stage}
+                </span>
+                <p className="text-slateMuted dark:text-zinc-300 leading-relaxed">
+                  {activeNode.detail}
+                </p>
+              </div>
+            )}
+          </div>
+
+          {/* Before vs After Comparison */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="p-3.5 rounded-xl border border-rose-200/70 dark:border-rose-500/20 bg-rose-50/60 dark:bg-rose-950/20 space-y-1">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-rose-700 dark:text-rose-400 font-semibold">
+                Before
+              </p>
+              <p className="text-xs sm:text-sm text-ink dark:text-zinc-200">{project.before}</p>
+            </div>
+            <div className="p-3.5 rounded-xl border border-emerald-200/70 dark:border-emerald-500/25 bg-emerald-50/70 dark:bg-emerald-950/25 space-y-1">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-semibold">
+                After
+              </p>
+              <p className="text-xs sm:text-sm text-ink dark:text-zinc-100 font-medium">
+                {project.after}
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="p-4 rounded-xl bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder space-y-1.5">
+              <h4 className="font-mono text-[11px] uppercase tracking-wider text-slateMuted dark:text-zinc-500">
+                Problem
+              </h4>
+              <p className="text-sm text-ink dark:text-zinc-200 leading-relaxed">
+                {project.problem}
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder space-y-1.5">
+              <h4 className="font-mono text-[11px] uppercase tracking-wider text-slateMuted dark:text-zinc-500">
+                Approach
+              </h4>
+              <p className="text-sm text-ink dark:text-zinc-200 leading-relaxed">
+                {project.approach}
+              </p>
+            </div>
+          </div>
+
+          <div className="p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/20 space-y-1.5">
+            <h4 className="font-mono text-[11px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              Impact &amp; Outcome
+            </h4>
+            <p className="text-sm text-ink dark:text-zinc-100 leading-relaxed">
+              {project.impact}
+            </p>
+          </div>
+
+          <div className="space-y-2.5">
+            <h4 className="font-mono text-[11px] uppercase tracking-wider text-slateMuted dark:text-zinc-500">
+              Tech Stack
+            </h4>
+            <div className="flex flex-wrap gap-2">
+              {project.stack.map((tech) => (
+                <span
+                  key={tech}
+                  className="px-3 py-1 rounded-full font-mono text-[11px] bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-zinc-200"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

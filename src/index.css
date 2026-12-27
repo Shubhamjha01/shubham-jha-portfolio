@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Editorial base styling with subtle living ambient glow */
+body {
+  background-color: #f7f7fa;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 48%),
+    radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 48%),
+    radial-gradient(at 50% 100%, rgba(14, 165, 233, 0.05) 0px, transparent 52%);
+  background-attachment: fixed;
+  color: #111111;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark body {
+  background-color: #09090d;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.12) 0px, transparent 45%),
+    radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.14) 0px, transparent 45%),
+    radial-gradient(at 50% 100%, rgba(56, 189, 248, 0.06) 0px, transparent 50%);
+  color: #f4f4f5;
+}
+
+/* Subtle pulse for status indicator */
+@keyframes statusPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.status-ping {
+  animation: statusPulse 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Smooth card hover elevation */
+.project-card {
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(16, 185, 129, 0.35);
+  box-shadow:
+    0 16px 36px -14px rgba(16, 185, 129, 0.14),
+    0 8px 20px -12px rgba(99, 102, 241, 0.12);
+}
+
+.dark .project-card:hover {
+  border-color: rgba(52, 211, 153, 0.35);
+  box-shadow:
+    0 16px 36px -14px rgba(16, 185, 129, 0.18),
+    0 8px 24px -12px rgba(99, 102, 241, 0.22);
+}
+
+/* Contribution grid pixel animation */
+.pixel-cell {
+  transition:
+    transform 0.14s ease,
+    filter 0.14s ease;
+}
+
+.pixel-cell:hover {
+  transform: scale(1.25);
+  z-index: 10;
+}
+
+@keyframes pixelPop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.6);
+    filter: brightness(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.pixel-pop {
+  animation: pixelPop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fade-in for view/card transitions */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Centered nav active underline */
+.nav-tab {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #10b981, #6366f1);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-tab.active::after {
+  transform: scaleX(1);
+}
+
+/* Click splash / ripple effect (adapts to light & dark modes) */
+:root {
+  --splash-ring: rgba(17, 17, 17, 0.28);
+  --splash-dot: rgba(17, 17, 17, 0.42);
+}
+
+.dark {
+  --splash-ring: rgba(244, 244, 245, 0.32);
+  --splash-dot: rgba(16, 185, 129, 0.65);
+}
+
+.click-splash-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.click-ring {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  margin-top: -5px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--splash-ring);
+  pointer-events: none;
+  transform: scale(0.6);
+  opacity: 0.9;
+  animation: splashRingExpand 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes splashRingExpand {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+    border-width: 1.5px;
+  }
+  100% {
+    transform: scale(4.8);
+    opacity: 0;
+    border-width: 0.5px;
+  }
+}
+
+.click-dot {
+  position: fixed;
+  width: 3px;
+  height: 3px;
+  margin-left: -1.5px;
+  margin-top: -1.5px;
+  border-radius: 9999px;
+  background-color: var(--splash-dot);
+  pointer-events: none;
+  animation: splashDotBurst 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes splashDotBurst {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(0.2);
+    opacity: 0;
+  }
+}

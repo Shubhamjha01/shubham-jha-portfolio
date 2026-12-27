@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/aboutview.tsx","./src/components/askmodal.tsx","./src/components/casestudymodal.tsx","./src/components/footer.tsx","./src/components/header.tsx","./src/components/workview.tsx","./src/data/portfolio.ts","./src/utils/tactile.ts"],"version":"5.9.3"}

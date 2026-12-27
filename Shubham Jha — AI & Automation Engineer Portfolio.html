@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shubham Jha — AI & Automation Engineer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            paper: '#FAFAFA',
+            ink: '#111111',
+            slateMuted: '#666666',
+            hairline: '#E5E5E5',
+            darkBg: '#0C0C0E',
+            darkCard: '#141417',
+            darkBorder: '#242429',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Editorial base styling with subtle living ambient glow */
+    body {
+      background-color: #F7F7FA;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 48%),
+        radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 48%),
+        radial-gradient(at 50% 100%, rgba(14, 165, 233, 0.05) 0px, transparent 52%);
+      background-attachment: fixed;
+      color: #111111;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+    }
+    .dark body {
+      background-color: #09090D;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.12) 0px, transparent 45%),
+        radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.14) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(56, 189, 248, 0.06) 0px, transparent 50%);
+      color: #F4F4F5;
+    }
+
+    /* Subtle pulse for status indicator */
+    @keyframes statusPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.6); opacity: 0; }
+    }
+    .status-ping {
+      animation: statusPulse 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    /* Smooth card hover elevation */
+    .project-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(16, 185, 129, 0.35);
+      box-shadow: 0 16px 36px -14px rgba(16, 185, 129, 0.14), 0 8px 20px -12px rgba(99, 102, 241, 0.12);
+    }
+    .dark .project-card:hover {
+      border-color: rgba(52, 211, 153, 0.35);
+      box-shadow: 0 16px 36px -14px rgba(16, 185, 129, 0.18), 0 8px 24px -12px rgba(99, 102, 241, 0.22);
+    }
+
+    /* Modal transitions */
+    .modal-backdrop {
+      transition: opacity 0.24s ease;
+    }
+    .modal-panel {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    }
+
+    /* Contribution grid pixel animation */
+    .pixel-cell {
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .pixel-cell:hover {
+      transform: scale(1.25);
+      z-index: 10;
+    }
+    @keyframes pixelPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.6); filter: brightness(1.3); }
+      100% { transform: scale(1); }
+    }
+    .pixel-pop {
+      animation: pixelPop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Fade-in for tab switching */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in-up {
+      animation: fadeSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Centered nav active underline */
+    .nav-tab {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .nav-tab::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 2px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #10B981, #6366F1);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-tab.active::after {
+      transform: scaleX(1);
+    }
+
+    /* Click splash / ripple effect (adapts to light & dark modes) */
+    :root {
+      --splash-ring: rgba(17, 17, 17, 0.28);
+      --splash-dot: rgba(17, 17, 17, 0.42);
+    }
+    .dark {
+      --splash-ring: rgba(244, 244, 245, 0.32);
+      --splash-dot: rgba(16, 185, 129, 0.65);
+    }
+    .click-splash-root {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      overflow: hidden;
+    }
+    .click-ring {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      margin-left: -5px;
+      margin-top: -5px;
+      border-radius: 9999px;
+      border: 1.5px solid var(--splash-ring);
+      pointer-events: none;
+      transform: scale(0.6);
+      opacity: 0.9;
+      animation: splashRingExpand 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes splashRingExpand {
+      0% {
+        transform: scale(0.6);
+        opacity: 0.9;
+        border-width: 1.5px;
+      }
+      100% {
+        transform: scale(4.8);
+        opacity: 0;
+        border-width: 0.5px;
+      }
+    }
+    .click-dot {
+      position: fixed;
+      width: 3px;
+      height: 3px;
+      margin-left: -1.5px;
+      margin-top: -1.5px;
+      border-radius: 9999px;
+      background-color: var(--splash-dot);
+      pointer-events: none;
+      animation: splashDotBurst 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes splashDotBurst {
+      0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translate(var(--dx), var(--dy)) scale(0.2);
+        opacity: 0;
+      }
+    }
+
+    /* Toast slide transition */
+    #toast {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen transition-colors duration-300">
+
+  <!-- Sticky Minimal Top Header -->
+  <header class="sticky top-0 z-40 border-b border-hairline/80 dark:border-darkBorder/80 bg-paper/85 dark:bg-darkBg/85 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Left: Monogram + Name (always returns to Work view) -->
+      <button type="button" onclick="switchView('work')" class="flex items-center gap-2.5 group shrink-0 text-left">
+        <span class="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-500 to-indigo-600 text-white font-mono text-xs font-semibold flex items-center justify-center tracking-tight shadow-sm shadow-emerald-500/20">
+          SJ
+        </span>
+        <span class="font-display font-semibold text-sm tracking-tight hidden sm:inline">
+          Shubham Jha
+        </span>
+      </button>
+
+      <!-- Center: Minimal Underlined View Switcher + Ask S. Trigger -->
+      <nav class="flex items-center gap-5 sm:gap-8" aria-label="Primary views">
+        <button
+          id="navWork"
+          type="button"
+          onclick="switchView('work')"
+          class="nav-tab active text-sm font-semibold text-ink dark:text-white cursor-pointer"
+        >
+          work
+        </button>
+        <button
+          id="navAbout"
+          type="button"
+          onclick="switchView('about')"
+          class="nav-tab text-sm font-medium text-slateMuted dark:text-zinc-400 hover:text-ink dark:hover:text-white cursor-pointer"
+        >
+          about
+        </button>
+        <button
+          type="button"
+          onclick="openAskModal()"
+          class="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 dark:text-emerald-400 hover:text-emerald-600 dark:hover:text-emerald-300 transition-colors cursor-pointer"
+          title="Ask Shubham's AI Assistant (⌘K)"
+        >
+          <span>ask s.</span>
+          <kbd class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded font-mono text-[10px] bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400">⌘K</kbd>
+        </button>
+      </nav>
+
+      <!-- Right: Social Icons + Sound & Theme Toggles -->
+      <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        <a
+          href="https://www.linkedin.com/in/shubhamjha19/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          title="LinkedIn"
+          class="p-2 rounded-full text-slateMuted dark:text-zinc-400 hover:text-ink dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors hidden sm:inline-flex"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+        </a>
+        <button
+          type="button"
+          onclick="copyEmail()"
+          aria-label="Copy Email"
+          title="Copy work@shubhamjha.dev"
+          class="p-2 rounded-full text-slateMuted dark:text-zinc-400 hover:text-ink dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors hidden sm:inline-flex"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+        </button>
+
+        <span class="hidden sm:inline-block w-px h-4 bg-hairline dark:bg-darkBorder mx-1"></span>
+
+        <!-- Sound Toggle (Mute/Unmute Click Audio) -->
+        <button
+          id="soundToggle"
+          type="button"
+          aria-label="Toggle click sound"
+          title="Click sound: On"
+          class="p-2 rounded-full border border-hairline dark:border-darkBorder bg-white dark:bg-darkCard text-slateMuted dark:text-zinc-300 hover:text-ink dark:hover:text-white transition-colors"
+        >
+          <svg id="soundOnIcon" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          <svg id="soundOffIcon" class="w-3.5 h-3.5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+        </button>
+
+        <!-- Light/Dark Mode Toggle -->
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle dark mode"
+          class="p-2 rounded-full border border-hairline dark:border-darkBorder bg-white dark:bg-darkCard text-slateMuted dark:text-zinc-300 hover:text-ink dark:hover:text-white transition-colors"
+        >
+          <svg id="sunIcon" class="w-3.5 h-3.5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="moonIcon" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-5 sm:px-8 pt-12 sm:pt-16 pb-20">
+
+    <!-- ==================== VIEW 1: WORK (DEFAULT) ==================== -->
+    <div id="view-work" class="space-y-14 sm:space-y-18 fade-in-up">
+
+      <!-- Editorial Work Header + KPI Strip -->
+      <section class="space-y-8">
+        <div class="space-y-4 max-w-2xl">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-full border border-hairline dark:border-darkBorder bg-white dark:bg-darkCard shadow-sm">
+            <span class="relative flex h-2 w-2">
+              <span class="status-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            <span class="font-mono text-[11px] font-medium text-slateMuted dark:text-zinc-300 tracking-tight">
+              AI &amp; Automation Engineer · LinkedIn, Bengaluru
+            </span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-ink dark:text-white leading-[1.1]">
+            Selected work.
+          </h1>
+          <p class="text-base sm:text-lg text-slateMuted dark:text-zinc-400 leading-relaxed">
+            Automation systems and AI products I've built across pricing, enterprise ops, and SRE.
+          </p>
+        </div>
+
+        <!-- 1. Quick Win: Monospace Automation ROI & Impact Strip -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+          <div class="px-4 py-3.5 rounded-2xl border border-hairline dark:border-darkBorder bg-white/90 dark:bg-darkCard/90 flex flex-col gap-0.5 shadow-sm">
+            <span class="font-mono text-lg sm:text-xl font-semibold text-emerald-700 dark:text-emerald-400 tracking-tight">$50M</span>
+            <span class="font-mono text-[11px] text-slateMuted dark:text-zinc-400">TAM Protected</span>
+          </div>
+          <div class="px-4 py-3.5 rounded-2xl border border-hairline dark:border-darkBorder bg-white/90 dark:bg-darkCard/90 flex flex-col gap-0.5 shadow-sm">
+            <span class="font-mono text-lg sm:text-xl font-semibold text-indigo-700 dark:text-indigo-400 tracking-tight">56K</span>
+            <span class="font-mono text-[11px] text-slateMuted dark:text-zinc-400">Accounts Automated</span>
+          </div>
+          <div class="px-4 py-3.5 rounded-2xl border border-hairline dark:border-darkBorder bg-white/90 dark:bg-darkCard/90 flex flex-col gap-0.5 shadow-sm">
+            <span class="font-mono text-lg sm:text-xl font-semibold text-amber-700 dark:text-amber-400 tracking-tight">4 hrs</span>
+            <span class="font-mono text-[11px] text-slateMuted dark:text-zinc-400">Saved / Account</span>
+          </div>
+          <div class="px-4 py-3.5 rounded-2xl border border-hairline dark:border-darkBorder bg-white/90 dark:bg-darkCard/90 flex flex-col gap-0.5 shadow-sm">
+            <span id="workKpiExperience" class="font-mono text-lg sm:text-xl font-semibold text-sky-700 dark:text-sky-400 tracking-tight">8y 4m</span>
+            <span class="font-mono text-[11px] text-slateMuted dark:text-zinc-400">Experience (since '18)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected Work / Side Projects Toggle + Cards -->
+      <section id="work" class="space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <!-- Smooth Pill Tab Switcher -->
+          <div class="inline-flex p-1 rounded-full border border-hairline dark:border-darkBorder bg-white dark:bg-darkCard self-start" role="tablist" aria-label="Project categories">
+            <button
+              id="tabWork"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              class="tab-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-ink dark:bg-white text-white dark:text-ink shadow-sm"
+              onclick="switchTab('work')"
+            >
+              Selected Work <span class="font-mono opacity-75 ml-1">4</span>
+            </button>
+            <button
+              id="tabSide"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="tab-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all text-slateMuted dark:text-zinc-400 hover:text-ink dark:hover:text-white"
+              onclick="switchTab('side')"
+            >
+              Side Projects <span class="font-mono opacity-75 ml-1">2</span>
+            </button>
+          </div>
+
+          <button type="button" onclick="switchView('about')" class="text-xs font-mono text-slateMuted dark:text-zinc-400 hover:text-ink dark:hover:text-white transition-colors self-start sm:self-auto">
+            More about me &amp; career →
+          </button>
+        </div>
+
+        <!-- Cards Grid Container -->
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- Interactive "Shipping Activity" Widget -->
+      <section class="space-y-5 pt-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div class="space-y-1">
+            <p class="font-mono text-xs uppercase tracking-widest text-slateMuted dark:text-zinc-500">Pulse</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Shipping Activity</h2>
+          </div>
+          <p id="pingCounter" class="font-mono text-xs text-slateMuted dark:text-zinc-400">
+            Hover to inspect · Click a pixel to ping (<span id="pingCountNum">0</span> pings)
+          </p>
+        </div>
+
+        <div class="relative p-5 sm:p-6 rounded-2xl border border-hairline dark:border-darkBorder bg-white dark:bg-darkCard">
+          <!-- Floating Tooltip -->
+          <div id="gridTooltip" class="pointer-events-none fixed z-50 px-3 py-1.5 rounded-lg bg-ink dark:bg-white text-white dark:text-ink font-mono text-[11px] shadow-lg opacity-0 transition-opacity duration-150 whitespace-nowrap">
+            Shipped workflow update
+          </div>
+
+          <!-- Scrollable Pixel Grid -->
+          <div class="overflow-x-auto pb-2">
+            <div id="activityGrid" class="inline-grid grid-rows-7 grid-flow-col gap-1.5">
+              <!-- Generated via JS -->
+            </div>
+          </div>
+
+          <!-- Legend & Last Ping Note -->
+          <div class="mt-4 pt-4 border-t border-hairline dark:border-darkBorder flex flex-wrap items-center justify-between gap-3">
+            <p id="pingMessage" class="font-mono text-[11px] text-slateMuted dark:text-zinc-400">
+              Last milestone: Shipped adaptive rate card sync for LinkedIn Pricing.
+            </p>
+            <div class="flex items-center gap-1.5 font-mono text-[10px] text-slateMuted dark:text-zinc-500">
+              <span>Less</span>
+              <span class="w-2.5 h-2.5 rounded-sm bg-zinc-200 dark:bg-zinc-800"></span>
+              <span class="w-2.5 h-2.5 rounded-sm bg-emerald-200 dark:bg-emerald-900/70"></span>
+              <span class="w-2.5 h-2.5 rounded-sm bg-emerald-400 dark:bg-emerald-700"></span>
+              <span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 dark:bg-emerald-500"></span>
+              <span class="w-2.5 h-2.5 rounded-sm bg-emerald-700 dark:bg-emerald-400"></span>
+              <span>More</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== VIEW 2: ABOUT ==================== -->
+    <div id="view-about" class="hidden space-y-20 sm:space-y-24 fade-in-up">
+
+      <!-- About Me Editorial Header & Bio -->
+      <section id="about" class="space-y-10">
+        <div class="space-y-3 max-w-2xl">
+          <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-ink dark:text-white leading-[1.1]">
+            About me.
+          </h1>
+          <p class="text-base sm:text-lg text-slateMuted dark:text-zinc-400 leading-relaxed">
+            Engineer, builder, and systems thinker focused on turning messy enterprise operations into calm, scalable automation.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Narrative Column -->
+          <div class="lg:col-span-7 space-y-5 text-base text-slateMuted dark:text-zinc-400 leading-relaxed">
+            <p>
+              I'm <span class="text-ink dark:text-white font-medium">Shubham Jha</span>, an AI &amp; Automation Engineer (IC2) at <span class="text-ink dark:text-white font-medium">LinkedIn</span> in Bengaluru, working on the GTM Ops / Central Ops Tech team. Over the past <span id="experienceSpanInline" class="px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-medium">8 yrs 4 mos</span>, I've focused on enterprise automation, AI agent development, low-code platforms, and Site Reliability Engineering (SRE).
+            </p>
+            <p>
+              My work sits at the intersection of business operations and pragmatic engineering—designing and shipping internal automations and AI programs for sales, marketing, and pricing teams. Recent highlights include building LinkedIn's <span class="text-ink dark:text-white font-medium">Unified Pricing Platform</span> over a 3-month cycle and engineering an automated <span class="text-ink dark:text-white font-medium">D365 &amp; Salesforce integration</span> spanning ~56,000 accounts to protect a $50M TAM while saving 4 hours of manual review per account.
+            </p>
+            <p class="text-sm sm:text-base pt-3 border-t border-hairline/70 dark:border-darkBorder/70">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-ink dark:text-zinc-300 mr-2">Off the clock</span>
+              You'll usually find me playing tennis, turning up for Sunday cricket, training at the gym, or tinkering with personal finance tools.
+            </p>
+            <div class="flex flex-wrap items-center gap-2.5 pt-2">
+              <a
+                href="https://www.linkedin.com/in/shubhamjha19/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2 rounded-full border border-hairline dark:border-darkBorder bg-white dark:bg-darkCard text-xs font-medium text-ink dark:text-white hover:border-ink/40 dark:hover:border-zinc-500 transition-colors"
+              >
+                Connect on LinkedIn ↗
+              </a>
+              <button
+                type="button"
+                onclick="copyEmail()"
+                class="px-4 py-2 rounded-full bg-ink dark:bg-white text-white dark:text-ink text-xs font-medium hover:opacity-90 transition-opacity inline-flex items-center gap-1.5"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                Copy Email
+              </button>
+              <a
+                href="mailto:work@shubhamjha.dev?subject=Portfolio%20Inquiry%20%E2%80%94%20Shubham%20Jha"
+                class="px-4 py-2 rounded-full border border-hairline dark:border-darkBorder bg-white dark:bg-darkCard text-xs font-medium text-slateMuted dark:text-zinc-300 hover:text-ink dark:hover:text-white transition-colors"
+              >
+                Open Mail App ↗
+              </a>
+            </div>
+            <p class="font-mono text-[11px] text-slateMuted dark:text-zinc-500">
+              * Placeholder work email (<span class="underline decoration-dotted">work@shubhamjha.dev</span>) — swap in your dedicated address once set up.
+            </p>
+          </div>
+
+          <!-- Compact Monospace Impact Highlights Card -->
+          <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
+            <div class="p-4 sm:p-5 rounded-2xl border border-emerald-200/80 dark:border-emerald-500/25 bg-gradient-to-br from-emerald-50/90 to-white dark:from-emerald-950/35 dark:to-darkCard space-y-1 shadow-sm">
+              <p id="experienceCardValue" class="font-mono text-xl sm:text-2xl font-semibold text-emerald-700 dark:text-emerald-400 tracking-tight">8y 4m</p>
+              <p class="font-mono text-[11px] text-slateMuted dark:text-zinc-400">Experience (since Aug '18)</p>
+            </div>
+            <div class="p-4 sm:p-5 rounded-2xl border border-indigo-200/80 dark:border-indigo-500/25 bg-gradient-to-br from-indigo-50/90 to-white dark:from-indigo-950/35 dark:to-darkCard space-y-1 shadow-sm">
+              <p class="font-mono text-xl sm:text-2xl font-semibold text-indigo-700 dark:text-indigo-400 tracking-tight">$50M</p>
+              <p class="font-mono text-[11px] text-slateMuted dark:text-zinc-400">TAM Protected</p>
+            </div>
+            <div class="p-4 sm:p-5 rounded-2xl border border-sky-200/80 dark:border-sky-500/25 bg-gradient-to-br from-sky-50/90 to-white dark:from-sky-950/35 dark:to-darkCard space-y-1 shadow-sm">
+              <p class="font-mono text-xl sm:text-2xl font-semibold text-sky-700 dark:text-sky-400 tracking-tight">56K</p>
+              <p class="font-mono text-[11px] text-slateMuted dark:text-zinc-400">Accounts Automated</p>
+            </div>
+            <div class="p-4 sm:p-5 rounded-2xl border border-amber-200/80 dark:border-amber-500/25 bg-gradient-to-br from-amber-50/90 to-white dark:from-amber-950/35 dark:to-darkCard space-y-1 shadow-sm">
+              <p class="font-mono text-xl sm:text-2xl font-semibold text-amber-700 dark:text-amber-400 tracking-tight">4 hrs</p>
+              <p class="font-mono text-[11px] text-slateMuted dark:text-zinc-400">Saved / Account</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience Timeline -->
+      <section id="experience" class="space-y-8">
+        <div class="space-y-1">
+          <p class="font-mono text-xs uppercase tracking-widest text-slateMuted dark:text-zinc-500">Career</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Experience</h2>
+        </div>
+
+        <div class="border-t border-hairline dark:border-darkBorder divide-y divide-hairline dark:divide-darkBorder">
+          <!-- LinkedIn -->
+          <div class="py-5 sm:py-6 flex flex-col sm:grid sm:grid-cols-[1fr_200px] sm:items-start justify-between gap-3 sm:gap-6">
+            <div class="flex items-start gap-3.5">
+              <span class="w-10 h-10 shrink-0 rounded-lg bg-[#0A66C2] flex items-center justify-center text-white shadow-sm mt-0.5 overflow-hidden" aria-hidden="true">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.08 8.22C14.3 8.22 13.38 9.2 12.92 9.93V8.5H9.55C9.6 9.48 9.55 19.5 9.55 19.5H12.92V13.36C12.92 13.02 12.95 12.69 13.05 12.45C13.32 11.78 13.93 11.09 14.96 11.09C16.31 11.09 17.06 12.11 17.06 13.61V19.5H20.44V13.02Z"/>
+                </svg>
+              </span>
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-display font-semibold text-base sm:text-lg text-ink dark:text-white">LinkedIn</h3>
+                  <span class="px-2 py-0.5 rounded-full font-mono text-[10px] font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                    Current
+                  </span>
+                </div>
+                <p class="text-sm text-slateMuted dark:text-zinc-400">
+                  AI &amp; Automation Engineer (IC2), GTM Ops / Central Ops Tech, Bengaluru
+                </p>
+              </div>
+            </div>
+            <span class="font-mono text-xs text-slateMuted dark:text-zinc-500 whitespace-nowrap sm:text-right sm:pt-1.5 pl-[54px] sm:pl-0">
+              Feb 2026 – Present
+            </span>
+          </div>
+
+          <!-- Kenvue -->
+          <div class="py-5 sm:py-6 flex flex-col sm:grid sm:grid-cols-[1fr_200px] sm:items-start justify-between gap-3 sm:gap-6">
+            <div class="flex items-start gap-3.5">
+              <span class="w-10 h-10 shrink-0 rounded-lg bg-[#36D49E] flex items-center justify-center text-[#0B1215] shadow-sm mt-0.5 overflow-hidden" aria-hidden="true">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M5.5 4.5H9.6V10.6L15.1 4.5H20L13.5 11.4L20.3 19.5H15.2L10.6 13.8L9.6 14.9V19.5H5.5V4.5Z"/>
+                </svg>
+              </span>
+              <div class="space-y-1">
+                <h3 class="font-display font-semibold text-base sm:text-lg text-ink dark:text-white">Kenvue</h3>
+                <p class="text-sm text-slateMuted dark:text-zinc-400">
+                  Lead Engineer, Intelligent Automation &amp; SRE Toil Reduction
+                </p>
+              </div>
+            </div>
+            <span class="font-mono text-xs text-slateMuted dark:text-zinc-500 whitespace-nowrap sm:text-right sm:pt-1.5 pl-[54px] sm:pl-0">
+              Sep 2024 – Jan 2026
+            </span>
+          </div>
+
+          <!-- R1 RCM -->
+          <div class="py-5 sm:py-6 flex flex-col sm:grid sm:grid-cols-[1fr_200px] sm:items-start justify-between gap-3 sm:gap-6">
+            <div class="flex items-start gap-3.5">
+              <span class="w-10 h-10 shrink-0 rounded-lg bg-[#0057FF] flex items-center justify-center text-white shadow-sm mt-0.5 overflow-hidden" aria-hidden="true">
+                <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+                  <path d="M6.5 23.5V9.5H13.2C15.9 9.5 17.6 11 17.6 13.3C17.6 15.1 16.5 16.4 14.7 16.8L18 23.5H14.1L11.2 17.2H9.9V23.5H6.5ZM9.9 14.5H12.7C13.8 14.5 14.4 14 14.4 13.1C14.4 12.2 13.8 11.7 12.7 11.7H9.9V14.5Z" fill="white"/>
+                  <path d="M21.4 23.5V12.5L19.1 13.8V11.2L22.1 9.5H24.7V23.5H21.4Z" fill="white"/>
+                </svg>
+              </span>
+              <div class="space-y-1">
+                <h3 class="font-display font-semibold text-base sm:text-lg text-ink dark:text-white">R1 RCM</h3>
+                <p class="text-sm text-slateMuted dark:text-zinc-400">
+                  Senior Software Engineer
+                </p>
+              </div>
+            </div>
+            <span class="font-mono text-xs text-slateMuted dark:text-zinc-500 whitespace-nowrap sm:text-right sm:pt-1.5 pl-[54px] sm:pl-0">
+              Feb 2021 – Sep 2024
+            </span>
+          </div>
+
+          <!-- Infosys -->
+          <div class="py-5 sm:py-6 flex flex-col sm:grid sm:grid-cols-[1fr_200px] sm:items-start justify-between gap-3 sm:gap-6">
+            <div class="flex items-start gap-3.5">
+              <span class="w-10 h-10 shrink-0 rounded-lg border border-hairline dark:border-darkBorder bg-white flex items-center justify-center text-[#007CC3] shadow-sm mt-0.5 overflow-hidden px-1" aria-hidden="true">
+                <span class="font-display text-[9px] font-bold tracking-tight leading-none">Infosys</span>
+              </span>
+              <div class="space-y-1">
+                <h3 class="font-display font-semibold text-base sm:text-lg text-ink dark:text-white">Infosys</h3>
+                <p class="text-sm text-slateMuted dark:text-zinc-400">
+                  System Engineer · Built document assembly &amp; ROI tracking unattended automation bots, compressing assembly cycles from weeks to 2–3 hours.
+                </p>
+              </div>
+            </div>
+            <span class="font-mono text-xs text-slateMuted dark:text-zinc-500 whitespace-nowrap sm:text-right sm:pt-1.5 pl-[54px] sm:pl-0">
+              Aug 2018 – Feb 2021
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tech Stack Strip -->
+      <section id="stack" class="space-y-6">
+        <div class="space-y-1">
+          <p class="font-mono text-xs uppercase tracking-widest text-slateMuted dark:text-zinc-500">Capabilities</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Tech Stack</h2>
+        </div>
+
+        <div class="p-6 sm:p-8 rounded-2xl border border-hairline dark:border-darkBorder bg-white dark:bg-darkCard space-y-6">
+          <div class="space-y-2.5">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-slateMuted dark:text-zinc-500">AI, Agents &amp; Low-Code</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder">Microsoft Copilot Studio</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder">Power Apps</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder">Power Automate</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder">Dataverse</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder">Microsoft Graph API</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder">GitHub Copilot CLI</span>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-slateMuted dark:text-zinc-500">Automation &amp; Engineering</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder">Python</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder">Robocorp</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder">Automation Anywhere (Master Certified)</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder">UiPath</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder">SQL</span>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-slateMuted dark:text-zinc-500">Enterprise Platforms &amp; Infrastructure</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder">Salesforce (SFDC)</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder">Dynamics 365 (D365)</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder">Azure Function Apps</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder">Airflow DAGs</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder">Jenkins</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder">Terraform</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- MINIMAL SHARED FOOTER -->
+    <footer id="contact" class="mt-20 sm:mt-24 pt-12 border-t border-hairline dark:border-darkBorder flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div class="space-y-1.5">
+        <p class="font-display font-semibold text-base text-ink dark:text-white">
+          Built with intent in Bengaluru · Let's connect
+        </p>
+        <p class="font-mono text-xs text-slateMuted dark:text-zinc-500">
+          © 2026 Shubham Jha. All rights reserved.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <a href="https://www.linkedin.com/in/shubhamjha19/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-hairline dark:border-darkBorder bg-white dark:bg-darkCard text-xs font-medium hover:border-ink/40 dark:hover:border-zinc-500 transition-colors">
+          LinkedIn ↗
+        </a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-hairline dark:border-darkBorder bg-white dark:bg-darkCard text-xs font-medium hover:border-ink/40 dark:hover:border-zinc-500 transition-colors">
+          GitHub ↗
+        </a>
+        <button
+          type="button"
+          onclick="copyEmail()"
+          class="px-4 py-2 rounded-full bg-ink dark:bg-white text-white dark:text-ink text-xs font-medium hover:opacity-90 transition-opacity"
+        >
+          Copy Email
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== 2. ENHANCED CASE STUDY MODAL (with Architecture Flow + Before/After) ==================== -->
+  <div id="caseStudyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modalBackdrop" class="modal-backdrop absolute inset-0 bg-black/45 backdrop-blur-sm opacity-0" onclick="closeModal()"></div>
+
+    <div id="modalPanel" class="modal-panel relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border border-hairline dark:border-darkBorder bg-white dark:bg-darkCard p-6 sm:p-8 shadow-2xl opacity-0 translate-y-4">
+      <button type="button" onclick="closeModal()" aria-label="Close modal" class="absolute top-5 right-5 p-2 rounded-full border border-hairline dark:border-darkBorder text-slateMuted hover:text-ink dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="space-y-6">
+        <div class="space-y-3 pr-10">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modalCompany" class="font-mono text-xs text-slateMuted dark:text-zinc-400"></span>
+            <span class="text-hairline dark:text-darkBorder">•</span>
+            <span id="modalMetric" class="px-2.5 py-0.5 rounded-full font-mono text-[11px] font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20"></span>
+          </div>
+          <h3 id="modalTitle" class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink dark:text-white"></h3>
+          <p id="modalSummary" class="text-sm sm:text-base text-slateMuted dark:text-zinc-400 leading-relaxed"></p>
+        </div>
+
+        <!-- Architecture Flow Diagram -->
+        <div class="p-4 rounded-xl bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder space-y-2.5">
+          <h4 class="font-mono text-[11px] uppercase tracking-wider text-slateMuted dark:text-zinc-500">System Architecture Flow</h4>
+          <div id="modalArchitecture" class="flex flex-wrap items-center gap-2 text-xs font-mono"></div>
+        </div>
+
+        <!-- Before vs After Comparison -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl border border-rose-200/70 dark:border-rose-500/20 bg-rose-50/60 dark:bg-rose-950/20 space-y-1">
+            <p class="font-mono text-[10px] uppercase tracking-wider text-rose-700 dark:text-rose-400 font-semibold">Before</p>
+            <p id="modalBefore" class="text-xs sm:text-sm text-ink dark:text-zinc-200"></p>
+          </div>
+          <div class="p-3.5 rounded-xl border border-emerald-200/70 dark:border-emerald-500/25 bg-emerald-50/70 dark:bg-emerald-950/25 space-y-1">
+            <p class="font-mono text-[10px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-semibold">After</p>
+            <p id="modalAfter" class="text-xs sm:text-sm text-ink dark:text-zinc-100 font-medium"></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder space-y-1.5">
+            <h4 class="font-mono text-[11px] uppercase tracking-wider text-slateMuted dark:text-zinc-500">Problem</h4>
+            <p id="modalProblem" class="text-sm text-ink dark:text-zinc-200 leading-relaxed"></p>
+          </div>
+          <div class="p-4 rounded-xl bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder space-y-1.5">
+            <h4 class="font-mono text-[11px] uppercase tracking-wider text-slateMuted dark:text-zinc-500">Approach</h4>
+            <p id="modalApproach" class="text-sm text-ink dark:text-zinc-200 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/20 space-y-1.5">
+          <h4 class="font-mono text-[11px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Impact &amp; Outcome</h4>
+          <p id="modalImpact" class="text-sm text-ink dark:text-zinc-100 leading-relaxed"></p>
+        </div>
+
+        <div class="space-y-2.5">
+          <h4 class="font-mono text-[11px] uppercase tracking-wider text-slateMuted dark:text-zinc-500">Tech Stack</h4>
+          <div id="modalStack" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. SIGNATURE FEATURE: "ASK S." AI ASSISTANT (⌘K) ==================== -->
+  <div id="askModal" class="fixed inset-0 z-50 hidden items-start justify-center pt-16 sm:pt-24 p-4" role="dialog" aria-modal="true" aria-labelledby="askModalTitle">
+    <div id="askBackdrop" class="modal-backdrop absolute inset-0 bg-black/45 backdrop-blur-sm opacity-0" onclick="closeAskModal()"></div>
+
+    <div id="askPanel" class="modal-panel relative w-full max-w-xl rounded-2xl border border-hairline dark:border-darkBorder bg-white dark:bg-darkCard shadow-2xl overflow-hidden opacity-0 translate-y-3">
+      <!-- Top Header -->
+      <div class="px-5 py-3.5 border-b border-hairline dark:border-darkBorder flex items-center justify-between bg-paper/70 dark:bg-darkBg/70">
+        <div class="flex items-center gap-2.5">
+          <span class="w-6 h-6 rounded-full bg-gradient-to-br from-emerald-500 to-indigo-600 text-white font-mono text-[10px] font-bold flex items-center justify-center">
+            SJ
+          </span>
+          <h3 id="askModalTitle" class="font-display font-semibold text-sm text-ink dark:text-white">Ask Shubham's AI</h3>
+          <span class="px-1.5 py-0.5 rounded font-mono text-[10px] bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">local</span>
+        </div>
+        <button type="button" onclick="closeAskModal()" class="text-xs font-mono text-slateMuted hover:text-ink dark:hover:text-white px-2 py-1 rounded-md border border-hairline dark:border-darkBorder">
+          Esc
+        </button>
+      </div>
+
+      <!-- Preset Prompt Chips -->
+      <div class="p-4 border-b border-hairline dark:border-darkBorder flex flex-wrap gap-2">
+        <button type="button" onclick="askPreset('linkedin')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder hover:border-emerald-500/50 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors">
+          What did Shubham build at LinkedIn?
+        </button>
+        <button type="button" onclick="askPreset('sre')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder hover:border-emerald-500/50 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors">
+          SRE &amp; Python experience?
+        </button>
+        <button type="button" onclick="askPreset('summary')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder hover:border-emerald-500/50 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors">
+          Summarize impact in 3 bullets
+        </button>
+        <button type="button" onclick="askPreset('stack')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder hover:border-emerald-500/50 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors">
+          Core tech stack?
+        </button>
+      </div>
+
+      <!-- Response Area -->
+      <div id="askChatLog" class="p-5 max-h-72 overflow-y-auto space-y-4 text-sm">
+        <div class="p-3.5 rounded-xl bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder text-slateMuted dark:text-zinc-300 leading-relaxed">
+          Hi! I'm a lightweight portfolio assistant for <span class="font-medium text-ink dark:text-white">Shubham Jha</span>. Click a prompt above or type a question below (e.g., <em>"pricing"</em>, <em>"kenvue"</em>, <em>"contact"</em>).
+        </div>
+      </div>
+
+      <!-- Input Form -->
+      <form onsubmit="handleAskSubmit(event)" class="p-3 border-t border-hairline dark:border-darkBorder bg-paper/50 dark:bg-darkBg/50 flex items-center gap-2">
+        <input
+          id="askInput"
+          type="text"
+          placeholder="Ask about Shubham's work, stack, or impact..."
+          class="flex-1 bg-transparent px-3 py-2 text-sm text-ink dark:text-white placeholder:text-slateMuted dark:placeholder:text-zinc-500 focus:outline-none"
+        />
+        <button type="submit" class="px-3.5 py-2 rounded-xl bg-ink dark:bg-white text-white dark:text-ink text-xs font-medium hover:opacity-90 transition-opacity shrink-0">
+          Ask →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification (for Copy Email) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-ink dark:bg-white text-white dark:text-ink font-mono text-xs shadow-xl opacity-0 translate-y-4 pointer-events-none flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toastText">Copied work@shubhamjha.dev to clipboard!</span>
+  </div>
+
+  <!-- INTERACTIVE JAVASCRIPT -->
+  <script>
+    const WORK_EMAIL = 'work@shubhamjha.dev';
+
+    // Toast Helper
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2400);
+    }
+
+    // One-click Copy Email
+    function copyEmail() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(WORK_EMAIL).then(() => {
+          showToast(`Copied ${WORK_EMAIL} to clipboard!`);
+        }).catch(() => {
+          showToast(`Email: ${WORK_EMAIL}`);
+        });
+      } else {
+        showToast(`Email: ${WORK_EMAIL}`);
+      }
+    }
+
+    // Project Data (with Architecture Flow & Before/After)
+    const projectsData = {
+      work: [
+        {
+          id: 'unified-pricing',
+          title: 'Unified Pricing Platform',
+          company: 'LinkedIn',
+          summary: 'Built and launched over a 3-month cycle using Power Apps, Dataverse, and GitHub Copilot CLI with adaptive rate cards and RBAC.',
+          metric: '3 Months 0→1',
+          tags: ['Power Apps', 'Dataverse', 'SFDC / D365'],
+          architecture: ['SFDC ⇄ D365 APIs', 'Dataverse', 'Power Automate', 'Power Apps + RBAC'],
+          before: 'Fragmented spreadsheets, manual CRM lookups, inconsistent rate-card enforcement.',
+          after: 'Single unified workbench shipped 0→1 in 3 months with adaptive rate cards & RBAC.',
+          problem: 'Pricing operations relied on fragmented spreadsheets and disconnected CRM lookups, slowing approvals and risking inconsistent rate-card enforcement.',
+          approach: 'Architected a unified Power Apps & Dataverse platform integrated directly with Salesforce (SFDC) and Dynamics 365 (D365) APIs, accelerating development with GitHub Copilot CLI and enforcing strict role-based access controls.',
+          impact: 'Shipped from 0 to 1 in just 3 months, becoming the central internal workbench for Pricing operations with real-time adaptive rate cards.',
+          stack: ['Power Apps', 'Dataverse', 'Power Automate', 'GitHub Copilot CLI', 'SFDC API', 'D365 API', 'RBAC']
+        },
+        {
+          id: 'revenue-leakage',
+          title: 'Revenue Leakage Guardrail',
+          company: 'LinkedIn',
+          summary: 'Automated Dynamics 365 & Salesforce integration across ~56,000 key accounts to prevent revenue leakage and streamline review workflows.',
+          metric: '$50M TAM Protected · 4h Saved/Acct',
+          tags: ['Dynamics 365', 'Salesforce', 'Automation'],
+          architecture: ['56K Accounts', 'Azure Function App', 'Anomaly Guardrail', '$50M TAM Protected'],
+          before: 'Manual reconciliation across D365 & SFDC taking ~4 hrs/account with leakage blind spots.',
+          after: 'Automated exception-driven guardrails across ~56,000 accounts protecting $50M TAM.',
+          problem: 'Manual reconciliation between D365 and Salesforce across tens of thousands of enterprise accounts created blind spots and significant review overhead.',
+          approach: 'Designed an automated guardrail pipeline bridging D365 and Salesforce records with exception-driven review workflows and instant anomaly surfacing.',
+          impact: 'Protected ~$50M in Total Addressable Market (TAM) across ~56,000 key accounts while saving ~4 hours per account review cycle.',
+          stack: ['Dynamics 365', 'Salesforce (SFDC)', 'Power Automate', 'Azure Function Apps', 'SQL']
+        },
+        {
+          id: 'sre-toil',
+          title: 'SRE Toil Reduction & Intelligent Automation',
+          company: 'Kenvue',
+          summary: 'Led intelligent automation initiatives and Site Reliability Engineering toil reduction across enterprise GCC operations.',
+          metric: 'Lead Engineer · GCC',
+          tags: ['SRE', 'Python', 'RPA'],
+          architecture: ['Incident Telemetry', 'Python / Airflow DAGs', 'Self-Healing Bots', 'Reduced Toil'],
+          before: 'High-volume manual runbooks and repetitive ticket triage consuming engineering hours.',
+          after: 'Automated orchestration & self-healing scripts scaling GCC reliability maturity.',
+          problem: 'High-volume operational tickets, manual runbooks, and repetitive incident triage consumed engineering capacity across enterprise operations.',
+          approach: 'Spearheaded a portfolio of self-healing scripts, automated orchestration pipelines, and intelligent triage bots tailored to SRE reliability metrics.',
+          impact: 'Substantially reduced operational toil, improved incident response consistency, and scaled automation maturity across the Global Capability Center.',
+          stack: ['Python', 'Airflow DAGs', 'Jenkins', 'Terraform', 'Automation Anywhere', 'UiPath']
+        },
+        {
+          id: 'doc-assembly',
+          title: 'Document Assembly & ROI Tracking Bots',
+          company: 'Infosys',
+          summary: 'Unattended automation bots compressing high-volume document packaging cycles dramatically, paired with ROI tracking bots for stakeholders.',
+          metric: 'Weeks → 2–3 Hours',
+          tags: ['Unattended RPA', 'ROI Analytics', 'Enterprise'],
+          architecture: ['Source Docs', 'Unattended RPA Bot', 'Packaged Output', 'ROI Telemetry'],
+          before: 'Manual document assembly taking weeks with zero real-time executive ROI visibility.',
+          after: '2–3 hour automated packaging cycles paired with live stakeholder ROI tracking bots.',
+          problem: 'Manual assembly of complex, high-volume client document packages took weeks of error-prone effort, and leadership lacked clear visibility into automation ROI.',
+          approach: 'Developed resilient unattended bots for end-to-end document packaging alongside automated ROI tracking bots reporting real-time time and cost savings.',
+          impact: 'Compressed document assembly cycles from weeks down to 2–3 hours while accelerating executive buy-in and program adoption.',
+          stack: ['Automation Anywhere', 'UiPath', 'Python', 'SQL', 'Microsoft Graph API']
+        }
+      ],
+      side: [
+        {
+          id: 'cashflow-tracker',
+          title: 'Personal Finance Cashflow Tracker',
+          company: 'Personal Build',
+          summary: 'Custom-built app to log, categorize, and analyze monthly cash inflows and outflows with clean visual breakdowns.',
+          metric: 'Built Aug 2026',
+          tags: ['Web App', 'Analytics', 'Side Project'],
+          architecture: ['Quick Entry UI', 'Smart Categorizer', 'Local Storage', 'Monthly Charts'],
+          before: 'Cluttered budgeting apps obscuring simple monthly inflow-vs-outflow clarity.',
+          after: 'Fast, distraction-free personal tracker built for rapid monthly financial reviews.',
+          problem: 'Generic budgeting apps felt cluttered or failed to give a crisp, monthly inflow-vs-outflow snapshot tailored to personal financial habits.',
+          approach: 'Built a lightweight, fast web application focused on frictionless entry, smart tagging, and clear visual summaries of monthly spending patterns.',
+          impact: 'Used regularly for personal monthly reviews, providing instant clarity on savings rate, recurring expenses, and category trends.',
+          stack: ['JavaScript', 'Tailwind CSS', 'Data Visualization', 'Local Storage']
+        },
+        {
+          id: 'ai-agents',
+          title: 'AI Agent Experiments',
+          company: 'Ongoing R&D',
+          summary: 'Prototypes exploring autonomous workflows with Microsoft Copilot Studio, Python, and modern LLM tool-calling pipelines.',
+          metric: 'Ongoing',
+          tags: ['AI Agents', 'Copilot Studio', 'LLMs'],
+          architecture: ['Unstructured Input', 'LLM Planner', 'Deterministic Tool API', 'Action / Guardrail'],
+          before: 'Rigid rule-based automations breaking on ambiguous or unstructured inputs.',
+          after: 'Tool-calling agents pairing LLM reasoning with safe, deterministic API actions.',
+          problem: 'Traditional rule-based automations struggle with ambiguous inputs, unstructured emails, and multi-step decision routing.',
+          approach: 'Experimenting with tool-calling LLM agents that combine reasoning with deterministic API actions using Copilot Studio and Python orchestration.',
+          impact: 'Produces reusable patterns and architectural blueprints that inform real-world enterprise AI and automation initiatives.',
+          stack: ['Microsoft Copilot Studio', 'Python', 'LLM Tool-Calling', 'Robocorp']
+        }
+      ]
+    };
+
+    // Render Project Cards
+    function renderProjects(category) {
+      const grid = document.getElementById('projectsGrid');
+      const items = projectsData[category];
+
+      grid.innerHTML = items.map((item, idx) => `
+        <article
+          onclick="openModal('${category}', '${item.id}')"
+          role="button"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('${category}','${item.id}');}"
+          class="project-card fade-in-up group cursor-pointer rounded-2xl border border-hairline dark:border-darkBorder bg-white dark:bg-darkCard p-6 sm:p-7 flex flex-col justify-between gap-6 focus:outline-none focus:ring-2 focus:ring-ink/20 dark:focus:ring-white/20"
+          style="animation-delay: ${idx * 60}ms"
+        >
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs text-slateMuted dark:text-zinc-400">
+                ${item.company}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full font-mono text-[11px] font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                ${item.metric}
+              </span>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="font-display text-xl sm:text-2xl font-bold tracking-tight text-ink dark:text-white group-hover:underline decoration-1 underline-offset-4">
+                ${item.title}
+              </h3>
+              <p class="text-sm sm:text-base text-slateMuted dark:text-zinc-400 leading-relaxed">
+                ${item.summary}
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-hairline/70 dark:border-darkBorder/70 flex items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              ${item.tags.map(tag => `
+                <span class="px-2.5 py-1 rounded-full font-mono text-[10px] bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder text-slateMuted dark:text-zinc-300">
+                  ${tag}
+                </span>
+              `).join('')}
+            </div>
+            <span class="font-mono text-xs text-slateMuted dark:text-zinc-400 group-hover:text-ink dark:group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0">
+              Case study →
+            </span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Switch Top-Level Views: 'work' | 'about'
+    function switchView(view) {
+      const viewWork = document.getElementById('view-work');
+      const viewAbout = document.getElementById('view-about');
+      const navWork = document.getElementById('navWork');
+      const navAbout = document.getElementById('navAbout');
+
+      const showWork = view === 'work';
+
+      viewWork.classList.toggle('hidden', !showWork);
+      viewAbout.classList.toggle('hidden', showWork);
+
+      const activeEl = showWork ? viewWork : viewAbout;
+      activeEl.classList.remove('fade-in-up');
+      void activeEl.offsetWidth;
+      activeEl.classList.add('fade-in-up');
+
+      navWork.classList.toggle('active', showWork);
+      navWork.classList.toggle('font-semibold', showWork);
+      navWork.classList.toggle('text-ink', showWork);
+      navWork.classList.toggle('dark:text-white', showWork);
+      navWork.classList.toggle('font-medium', !showWork);
+      navWork.classList.toggle('text-slateMuted', !showWork);
+      navWork.classList.toggle('dark:text-zinc-400', !showWork);
+
+      navAbout.classList.toggle('active', !showWork);
+      navAbout.classList.toggle('font-semibold', !showWork);
+      navAbout.classList.toggle('text-ink', !showWork);
+      navAbout.classList.toggle('dark:text-white', !showWork);
+      navAbout.classList.toggle('font-medium', showWork);
+      navAbout.classList.toggle('text-slateMuted', showWork);
+      navAbout.classList.toggle('dark:text-zinc-400', showWork);
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Switch Tabs
+    function switchTab(category) {
+      const tabWork = document.getElementById('tabWork');
+      const tabSide = document.getElementById('tabSide');
+
+      const activeClasses = ['bg-ink', 'dark:bg-white', 'text-white', 'dark:text-ink', 'shadow-sm'];
+      const inactiveClasses = ['text-slateMuted', 'dark:text-zinc-400', 'hover:text-ink', 'dark:hover:text-white'];
+
+      if (category === 'work') {
+        tabWork.classList.add(...activeClasses);
+        tabWork.classList.remove(...inactiveClasses);
+        tabWork.setAttribute('aria-selected', 'true');
+        tabSide.classList.remove(...activeClasses);
+        tabSide.classList.add(...inactiveClasses);
+        tabSide.setAttribute('aria-selected', 'false');
+      } else {
+        tabSide.classList.add(...activeClasses);
+        tabSide.classList.remove(...inactiveClasses);
+        tabSide.setAttribute('aria-selected', 'true');
+        tabWork.classList.remove(...activeClasses);
+        tabWork.classList.add(...inactiveClasses);
+        tabWork.setAttribute('aria-selected', 'false');
+      }
+      renderProjects(category);
+    }
+
+    // Case Study Modal Controls
+    const modal = document.getElementById('caseStudyModal');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalPanel = document.getElementById('modalPanel');
+
+    function openModal(category, id) {
+      const project = projectsData[category].find(p => p.id === id);
+      if (!project) return;
+
+      document.getElementById('modalCompany').textContent = project.company;
+      document.getElementById('modalMetric').textContent = project.metric;
+      document.getElementById('modalTitle').textContent = project.title;
+      document.getElementById('modalSummary').textContent = project.summary;
+      document.getElementById('modalBefore').textContent = project.before;
+      document.getElementById('modalAfter').textContent = project.after;
+      document.getElementById('modalProblem').textContent = project.problem;
+      document.getElementById('modalApproach').textContent = project.approach;
+      document.getElementById('modalImpact').textContent = project.impact;
+
+      // Render Architecture Flow Diagram
+      document.getElementById('modalArchitecture').innerHTML = project.architecture.map((step, i) => `
+        <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-darkCard border border-hairline dark:border-darkBorder text-ink dark:text-zinc-200 shadow-sm">${step}</span>
+        ${i < project.architecture.length - 1 ? '<span class="text-emerald-600 dark:text-emerald-400 font-bold">→</span>' : ''}
+      `).join('');
+
+      document.getElementById('modalStack').innerHTML = project.stack.map(tech => `
+        <span class="px-3 py-1 rounded-full font-mono text-[11px] bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder text-ink dark:text-zinc-200">
+          ${tech}
+        </span>
+      `).join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      requestAnimationFrame(() => {
+        modalBackdrop.classList.remove('opacity-0');
+        modalPanel.classList.remove('opacity-0', 'translate-y-4');
+      });
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.add('opacity-0');
+      modalPanel.classList.add('opacity-0', 'translate-y-4');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }, 240);
+    }
+
+    // "ask s." AI Assistant Controls
+    const askModal = document.getElementById('askModal');
+    const askBackdrop = document.getElementById('askBackdrop');
+    const askPanel = document.getElementById('askPanel');
+    const askChatLog = document.getElementById('askChatLog');
+    const askInput = document.getElementById('askInput');
+
+    const askKnowledge = {
+      linkedin: `At <strong>LinkedIn</strong> (GTM Ops / Central Ops Tech, Bengaluru), Shubham built the <strong>Unified Pricing Platform</strong> 0→1 in 3 months using Power Apps, Dataverse, and GitHub Copilot CLI, and engineered an automated <strong>D365 &amp; Salesforce Revenue Leakage Guardrail</strong> spanning ~56,000 accounts (~$50M TAM protected, 4 hrs saved/account).`,
+      sre: `At <strong>Kenvue</strong>, Shubham served as Lead Engineer for Intelligent Automation &amp; SRE Toil Reduction—building Python orchestration scripts, Airflow DAGs, self-healing workflows, Jenkins/Terraform pipelines, and RPA bots to cut operational toil across GCC operations.`,
+      summary: `<ul class="list-disc pl-4 space-y-1.5">
+        <li><strong>$50M TAM Protected</strong> across ~56,000 accounts via automated D365 ⇄ SFDC guardrails (saving 4 hrs/account).</li>
+        <li><strong>0→1 in 3 Months:</strong> Shipped LinkedIn's Unified Pricing Platform with adaptive rate cards &amp; RBAC.</li>
+        <li><strong>Weeks → 2–3 Hours:</strong> Compressed document assembly cycles at Infosys with unattended RPA + ROI tracking bots.</li>
+      </ul>`,
+      stack: `<strong>AI &amp; Low-Code:</strong> Microsoft Copilot Studio, Power Apps, Power Automate, Dataverse, Graph API, GitHub Copilot CLI.<br/><strong>Engineering:</strong> Python, Robocorp, Automation Anywhere (Master Certified), UiPath, SQL.<br/><strong>Cloud &amp; SRE:</strong> Salesforce, Dynamics 365, Azure Functions, Airflow DAGs, Jenkins, Terraform.`,
+      contact: `You can connect with Shubham on <a href="https://www.linkedin.com/in/shubhamjha19/" target="_blank" class="underline text-emerald-600 dark:text-emerald-400">LinkedIn</a> or copy his placeholder work email (<code>work@shubhamjha.dev</code>) using the <strong>Copy Email</strong> button.`
+    };
+
+    function openAskModal() {
+      askModal.classList.remove('hidden');
+      askModal.classList.add('flex');
+      requestAnimationFrame(() => {
+        askBackdrop.classList.remove('opacity-0');
+        askPanel.classList.remove('opacity-0', 'translate-y-3');
+        askInput.focus();
+      });
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAskModal() {
+      askBackdrop.classList.add('opacity-0');
+      askPanel.classList.add('opacity-0', 'translate-y-3');
+      setTimeout(() => {
+        askModal.classList.add('hidden');
+        askModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }, 220);
+    }
+
+    function appendAskMessage(question, answerHtml) {
+      const userBubble = document.createElement('div');
+      userBubble.className = 'flex justify-end';
+      userBubble.innerHTML = `<div class="px-3.5 py-2 rounded-xl bg-ink dark:bg-white text-white dark:text-ink text-xs font-medium max-w-[85%]">${question}</div>`;
+
+      const aiBubble = document.createElement('div');
+      aiBubble.className = 'p-3.5 rounded-xl bg-emerald-500/5 border border-emerald-500/20 text-ink dark:text-zinc-200 leading-relaxed text-xs sm:text-sm';
+      aiBubble.innerHTML = answerHtml;
+
+      askChatLog.appendChild(userBubble);
+      askChatLog.appendChild(aiBubble);
+      askChatLog.scrollTop = askChatLog.scrollHeight;
+    }
+
+    function askPreset(key) {
+      const labels = {
+        linkedin: 'What did Shubham build at LinkedIn?',
+        sre: 'SRE & Python experience?',
+        summary: 'Summarize impact in 3 bullets',
+        stack: 'Core tech stack?'
+      };
+      appendAskMessage(labels[key], askKnowledge[key]);
+    }
+
+    function handleAskSubmit(e) {
+      e.preventDefault();
+      const q = askInput.value.trim();
+      if (!q) return;
+      askInput.value = '';
+
+      const lower = q.toLowerCase();
+      let reply = askKnowledge.summary;
+      if (lower.includes('linkedin') || lower.includes('pricing') || lower.includes('d365') || lower.includes('tam')) {
+        reply = askKnowledge.linkedin;
+      } else if (lower.includes('kenvue') || lower.includes('sre') || lower.includes('python') || lower.includes('airflow')) {
+        reply = askKnowledge.sre;
+      } else if (lower.includes('stack') || lower.includes('skill') || lower.includes('tech') || lower.includes('tool')) {
+        reply = askKnowledge.stack;
+      } else if (lower.includes('email') || lower.includes('contact') || lower.includes('hire') || lower.includes('reach')) {
+        reply = askKnowledge.contact;
+      }
+      appendAskMessage(q, reply);
+    }
+
+    // Global Keyboard Shortcuts: Escape & ⌘K / Ctrl+K
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (askModal.classList.contains('hidden')) {
+          openAskModal();
+        } else {
+          closeAskModal();
+        }
+      } else if (e.key === 'Escape') {
+        if (!askModal.classList.contains('hidden')) closeAskModal();
+        if (!modal.classList.contains('hidden')) closeModal();
+      }
+    });
+
+    // Dark / Light Mode Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+
+    function updateThemeIcons() {
+      const isDark = document.documentElement.classList.contains('dark');
+      sunIcon.classList.toggle('hidden', !isDark);
+      moonIcon.classList.toggle('hidden', isDark);
+    }
+
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+    updateThemeIcons();
+
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      updateThemeIcons();
+    });
+
+    // Interactive Shipping Activity Grid
+    const activityGrid = document.getElementById('activityGrid');
+    const gridTooltip = document.getElementById('gridTooltip');
+    const pingCountNum = document.getElementById('pingCountNum');
+    const pingMessage = document.getElementById('pingMessage');
+
+    const milestones = [
+      'Shipped adaptive rate card sync',
+      'Refactored D365 retry pipeline',
+      'Deployed Copilot Studio agent v2',
+      'Automated 1.2k account audits',
+      'Cut Airflow DAG runtime by 28%',
+      'Updated RBAC policy matrix',
+      'Logged personal cashflow metrics',
+      'Reviewed PR for Graph API wrapper',
+      'Zero-downtime Terraform apply',
+      'Documented ROI telemetry flow'
+    ];
+
+    const levelClasses = [
+      'bg-zinc-200 dark:bg-zinc-800',
+      'bg-emerald-200 dark:bg-emerald-900/70',
+      'bg-emerald-400 dark:bg-emerald-700',
+      'bg-emerald-500 dark:bg-emerald-500',
+      'bg-emerald-700 dark:bg-emerald-400'
+    ];
+
+    let totalPings = 0;
+
+    function buildActivityGrid() {
+      const cols = 30;
+      const rows = 7;
+      const total = cols * rows;
+      const fragment = document.createDocumentFragment();
+
+      for (let i = 0; i < total; i++) {
+        const r = Math.random();
+        const level = r < 0.35 ? 0 : r < 0.6 ? 1 : r < 0.8 ? 2 : r < 0.92 ? 3 : 4;
+        const note = milestones[i % milestones.length];
+        const weeksAgo = cols - Math.floor(i / rows);
+
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.setAttribute('aria-label', `${note} (${weeksAgo}w ago)`);
+        cell.className = `pixel-cell w-3 h-3 rounded-[3px] cursor-pointer ${levelClasses[level]}`;
+
+        cell.addEventListener('mouseenter', (e) => {
+          const rect = e.target.getBoundingClientRect();
+          gridTooltip.textContent = `${note} · ${weeksAgo}w ago`;
+          gridTooltip.style.left = `${rect.left + rect.width / 2}px`;
+          gridTooltip.style.top = `${rect.top - 10}px`;
+          gridTooltip.style.transform = 'translate(-50%, -100%)';
+          gridTooltip.classList.remove('opacity-0');
+        });
+
+        cell.addEventListener('mouseleave', () => {
+          gridTooltip.classList.add('opacity-0');
+        });
+
+        cell.addEventListener('click', () => {
+          totalPings += 1;
+          pingCountNum.textContent = totalPings;
+          pingMessage.textContent = `Pinged: ${note} (${weeksAgo}w ago)`;
+          cell.classList.remove('pixel-pop');
+          void cell.offsetWidth;
+          cell.classList.add('pixel-pop');
+        });
+
+        fragment.appendChild(cell);
+      }
+
+      activityGrid.innerHTML = '';
+      activityGrid.appendChild(fragment);
+    }
+
+    // Dynamic experience calculator from August 2018
+    function updateExperienceDuration() {
+      const startYear = 2018;
+      const startMonth = 7; // August (0-indexed)
+      const now = new Date();
+      let totalMonths = (now.getFullYear() - startYear) * 12 + (now.getMonth() - startMonth);
+      if (totalMonths < 0) totalMonths = 0;
+
+      const years = Math.floor(totalMonths / 12);
+      const months = totalMonths % 12;
+
+      const yearLabel = years === 1 ? 'yr' : 'yrs';
+      const monthLabel = months === 1 ? 'mo' : 'mos';
+
+      const inlineEl = document.getElementById('experienceSpanInline');
+      const cardEl = document.getElementById('experienceCardValue');
+      const workKpiEl = document.getElementById('workKpiExperience');
+
+      const shortVal = months > 0 ? `${years}y ${months}m` : `${years}y`;
+      if (inlineEl) {
+        inlineEl.textContent = months > 0
+          ? `${years} ${yearLabel} ${months} ${monthLabel}`
+          : `${years} ${yearLabel}`;
+      }
+      if (cardEl) cardEl.textContent = shortVal;
+      if (workKpiEl) workKpiEl.textContent = shortVal;
+    }
+
+    // Initialize page
+    updateExperienceDuration();
+    renderProjects('work');
+    buildActivityGrid();
+
+    // Tactile UI Enhancements: Web Audio Click Sound + Editorial Splash
+    let soundEnabled = localStorage.getItem('clickSound') !== 'off';
+    let audioCtx = null;
+
+    const soundToggle = document.getElementById('soundToggle');
+    const soundOnIcon = document.getElementById('soundOnIcon');
+    const soundOffIcon = document.getElementById('soundOffIcon');
+
+    function updateSoundIcons() {
+      soundOnIcon.classList.toggle('hidden', !soundEnabled);
+      soundOffIcon.classList.toggle('hidden', soundEnabled);
+      soundToggle.title = soundEnabled ? 'Click sound: On' : 'Click sound: Off';
+      soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+    }
+    updateSoundIcons();
+
+    soundToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      soundEnabled = !soundEnabled;
+      localStorage.setItem('clickSound', soundEnabled ? 'on' : 'off');
+      updateSoundIcons();
+      if (soundEnabled) playClickSound();
+      spawnClickSplash(e.clientX, e.clientY);
+    });
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playClickSound() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'highpass';
+        filter.frequency.setValueAtTime(320, now);
+        filter.connect(ctx.destination);
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(920, now);
+        osc.frequency.exponentialRampToValueAtTime(240, now + 0.028);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.11, now + 0.003);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.036);
+
+        osc.connect(gain);
+        gain.connect(filter);
+        osc.start(now);
+        osc.stop(now + 0.04);
+
+        const tickOsc = ctx.createOscillator();
+        const tickGain = ctx.createGain();
+        tickOsc.type = 'sine';
+        tickOsc.frequency.setValueAtTime(1650, now);
+        tickOsc.frequency.exponentialRampToValueAtTime(750, now + 0.015);
+
+        tickGain.gain.setValueAtTime(0.0001, now);
+        tickGain.gain.linearRampToValueAtTime(0.045, now + 0.002);
+        tickGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.018);
+
+        tickOsc.connect(tickGain);
+        tickGain.connect(filter);
+        tickOsc.start(now);
+        tickOsc.stop(now + 0.022);
+      } catch (_) {}
+    }
+
+    const splashRoot = document.createElement('div');
+    splashRoot.className = 'click-splash-root';
+    document.body.appendChild(splashRoot);
+
+    function spawnClickSplash(x, y) {
+      if (typeof x !== 'number' || typeof y !== 'number') return;
+
+      const ring = document.createElement('span');
+      ring.className = 'click-ring';
+      ring.style.left = `${x}px`;
+      ring.style.top = `${y}px`;
+      splashRoot.appendChild(ring);
+
+      const dotCount = 6;
+      const baseAngle = Math.random() * Math.PI * 2;
+      for (let i = 0; i < dotCount; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'click-dot';
+        dot.style.left = `${x}px`;
+        dot.style.top = `${y}px`;
+
+        const angle = baseAngle + (Math.PI * 2 * i) / dotCount + (Math.random() - 0.5) * 0.25;
+        const distance = 18 + Math.random() * 14;
+        dot.style.setProperty('--dx', `${Math.cos(angle) * distance}px`);
+        dot.style.setProperty('--dy', `${Math.sin(angle) * distance}px`);
+
+        splashRoot.appendChild(dot);
+        setTimeout(() => dot.remove(), 500);
+      }
+
+      setTimeout(() => ring.remove(), 520);
+    }
+
+    document.addEventListener('pointerdown', (e) => {
+      playClickSound();
+      spawnClickSplash(e.clientX, e.clientY);
+    }, { passive: true });
+  </script>
+</body>
+</html>
