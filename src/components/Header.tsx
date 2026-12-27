@@ -32,9 +32,11 @@ export function Header({
           onClick={() => onSwitchView('work')}
           className="flex items-center gap-2.5 group shrink-0 text-left"
         >
-          <span className="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-500 to-indigo-600 text-white font-mono text-xs font-semibold flex items-center justify-center tracking-tight shadow-sm shadow-emerald-500/20">
-            {PROFILE.initials}
-          </span>
+          <img
+            src="/avatar.jpg"
+            alt={PROFILE.name}
+            className="w-8 h-8 rounded-full object-cover ring-2 ring-emerald-500/30 shadow-sm"
+          />
           <span className="font-display font-semibold text-sm tracking-tight hidden sm:inline">
             {PROFILE.name}
           </span>

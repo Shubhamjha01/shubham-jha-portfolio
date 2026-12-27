@@ -75,14 +75,21 @@ export function AboutView({ onCopyEmail }: AboutViewProps) {
     <div className="space-y-20 sm:space-y-24 fade-in-up">
       {/* Editorial Header & Bio */}
       <section id="about" className="space-y-10">
-        <div className="space-y-3 max-w-2xl">
-          <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-ink dark:text-white leading-[1.1]">
-            About me.
-          </h1>
-          <p className="text-base sm:text-lg text-slateMuted dark:text-zinc-400 leading-relaxed">
-            Engineer, builder, and systems thinker focused on turning messy enterprise operations
-            into calm, scalable automation.
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-6 max-w-3xl">
+          <img
+            src="/avatar.jpg"
+            alt={PROFILE.name}
+            className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover ring-2 ring-emerald-500/25 shadow-md shrink-0"
+          />
+          <div className="space-y-2.5">
+            <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-ink dark:text-white leading-[1.1]">
+              About me.
+            </h1>
+            <p className="text-base sm:text-lg text-slateMuted dark:text-zinc-400 leading-relaxed">
+              Engineer, builder, and systems thinker focused on turning messy enterprise operations
+              into calm, scalable automation.
+            </p>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
