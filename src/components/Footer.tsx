@@ -2,9 +2,10 @@ import { PROFILE } from '../data/portfolio';
 
 interface FooterProps {
   onCopyEmail: () => void;
+  onOpenContact: () => void;
 }
 
-export function Footer({ onCopyEmail }: FooterProps) {
+export function Footer({ onCopyEmail, onOpenContact }: FooterProps) {
   return (
     <footer
       id="contact"
@@ -39,9 +40,16 @@ export function Footer({ onCopyEmail }: FooterProps) {
         <button
           type="button"
           onClick={onCopyEmail}
-          className="px-4 py-2 rounded-full bg-ink dark:bg-white text-white dark:text-ink text-xs font-medium hover:opacity-90 transition-opacity"
+          className="px-4 py-2 rounded-full border border-hairline dark:border-darkBorder bg-white dark:bg-darkCard text-xs font-medium hover:border-ink/40 dark:hover:border-zinc-500 transition-colors"
         >
           Copy Email
+        </button>
+        <button
+          type="button"
+          onClick={onOpenContact}
+          className="px-4 py-2 rounded-full bg-ink dark:bg-white text-white dark:text-ink text-xs font-medium hover:opacity-90 transition-opacity"
+        >
+          Get in Touch
         </button>
       </div>
     </footer>

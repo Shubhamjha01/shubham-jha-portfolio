@@ -7,7 +7,7 @@ interface HeaderProps {
   activeView: ActiveView;
   onSwitchView: (view: ActiveView) => void;
   onOpenAsk: () => void;
-  onCopyEmail: () => void;
+  onOpenContact: () => void;
   soundEnabled: boolean;
   onToggleSound: () => void;
   isDark: boolean;
@@ -18,7 +18,7 @@ export function Header({
   activeView,
   onSwitchView,
   onOpenAsk,
-  onCopyEmail,
+  onOpenContact,
   soundEnabled,
   onToggleSound,
   isDark,
@@ -93,9 +93,9 @@ export function Header({
           </a>
           <button
             type="button"
-            onClick={onCopyEmail}
-            aria-label="Copy Email"
-            title={`Copy ${PROFILE.email}`}
+            onClick={onOpenContact}
+            aria-label="Send inquiry"
+            title="Send an inquiry"
             className="p-2 rounded-full text-slateMuted dark:text-zinc-400 hover:text-ink dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors hidden sm:inline-flex"
           >
             <Mail className="w-4 h-4" />

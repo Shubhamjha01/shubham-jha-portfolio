@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Copy } from 'lucide-react';
+import { Copy, Send } from 'lucide-react';
 import {
   EXPERIENCE,
   ExperienceItem,
@@ -10,6 +10,7 @@ import {
 
 interface AboutViewProps {
   onCopyEmail: () => void;
+  onOpenContact: () => void;
 }
 
 function CompanyBadge({ logoType }: { logoType: ExperienceItem['logoType'] }) {
@@ -68,7 +69,7 @@ function CompanyBadge({ logoType }: { logoType: ExperienceItem['logoType'] }) {
   );
 }
 
-export function AboutView({ onCopyEmail }: AboutViewProps) {
+export function AboutView({ onCopyEmail, onOpenContact }: AboutViewProps) {
   const experience = useMemo(() => getExperienceDuration(), []);
 
   return (
@@ -138,18 +139,20 @@ export function AboutView({ onCopyEmail }: AboutViewProps) {
               </a>
               <button
                 type="button"
-                onClick={onCopyEmail}
+                onClick={onOpenContact}
                 className="px-4 py-2 rounded-full bg-ink dark:bg-white text-white dark:text-ink text-xs font-medium hover:opacity-90 transition-opacity inline-flex items-center gap-1.5"
+              >
+                <Send className="w-3.5 h-3.5" />
+                Send Inquiry
+              </button>
+              <button
+                type="button"
+                onClick={onCopyEmail}
+                className="px-4 py-2 rounded-full border border-hairline dark:border-darkBorder bg-white dark:bg-darkCard text-xs font-medium text-slateMuted dark:text-zinc-300 hover:text-ink dark:hover:text-white transition-colors inline-flex items-center gap-1.5"
               >
                 <Copy className="w-3.5 h-3.5" />
                 Copy Email
               </button>
-              <a
-                href={`mailto:${PROFILE.email}?subject=Portfolio%20Inquiry%20-%20Shubham%20Jha`}
-                className="px-4 py-2 rounded-full border border-hairline dark:border-darkBorder bg-white dark:bg-darkCard text-xs font-medium text-slateMuted dark:text-zinc-300 hover:text-ink dark:hover:text-white transition-colors"
-              >
-                Open Mail App ↗
-              </a>
             </div>
           </div>
 

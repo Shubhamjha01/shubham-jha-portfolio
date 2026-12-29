@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AboutView } from './components/AboutView';
 import { AskModal } from './components/AskModal';
 import { CaseStudyModal } from './components/CaseStudyModal';
+import { ContactModal } from './components/ContactModal';
 import { Footer } from './components/Footer';
 import { ActiveView, Header } from './components/Header';
 import { WorkView } from './components/WorkView';
@@ -14,6 +15,7 @@ export default function App() {
   );
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [isAskOpen, setIsAskOpen] = useState(false);
+  const [isContactOpen, setIsContactOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   const [isDark, setIsDark] = useState<boolean>(() => {
@@ -42,11 +44,12 @@ export default function App() {
 
   // Lock body scroll when a modal is open
   useEffect(() => {
-    document.body.style.overflow = selectedProject || isAskOpen ? 'hidden' : '';
+    document.body.style.overflow =
+      selectedProject || isAskOpen || isContactOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
-  }, [selectedProject, isAskOpen]);
+  }, [selectedProject, isAskOpen, isContactOpen]);
 
   // Global keyboard shortcuts (Cmd/Ctrl+K and Escape)
   useEffect(() => {
@@ -56,12 +59,13 @@ export default function App() {
         setIsAskOpen((prev) => !prev);
       } else if (e.key === 'Escape') {
         if (isAskOpen) setIsAskOpen(false);
+        if (isContactOpen) setIsContactOpen(false);
         if (selectedProject) setSelectedProject(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isAskOpen, selectedProject]);
+  }, [isAskOpen, isContactOpen, selectedProject]);
 
   // Global tactile click audio + splash effect
   useEffect(() => {
@@ -108,7 +112,7 @@ export default function App() {
         activeView={activeView}
         onSwitchView={handleSwitchView}
         onOpenAsk={() => setIsAskOpen(true)}
-        onCopyEmail={handleCopyEmail}
+        onOpenContact={() => setIsContactOpen(true)}
         soundEnabled={soundEnabled}
         onToggleSound={() => setSoundEnabled((prev) => !prev)}
         isDark={isDark}
@@ -119,14 +123,25 @@ export default function App() {
         {activeView === 'work' ? (
           <WorkView onOpenProject={handleOpenProject} onSwitchView={handleSwitchView} />
         ) : (
-          <AboutView onCopyEmail={handleCopyEmail} />
+          <AboutView
+            onCopyEmail={handleCopyEmail}
+            onOpenContact={() => setIsContactOpen(true)}
+          />
         )}
 
-        <Footer onCopyEmail={handleCopyEmail} />
+        <Footer
+          onCopyEmail={handleCopyEmail}
+          onOpenContact={() => setIsContactOpen(true)}
+        />
       </main>
 
       <CaseStudyModal project={selectedProject} onClose={() => setSelectedProject(null)} />
       <AskModal isOpen={isAskOpen} onClose={() => setIsAskOpen(false)} />
+      <ContactModal
+        isOpen={isContactOpen}
+        onClose={() => setIsContactOpen(false)}
+        onSuccessToast={showToast}
+      />
 
       {/* Toast Notification */}
       <div
