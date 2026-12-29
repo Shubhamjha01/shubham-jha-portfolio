@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
-import { CheckCircle2, Loader2, Send, X } from 'lucide-react';
+import { CheckCircle2, Copy, ExternalLink, Loader2, Send, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 
 interface ContactModalProps {
@@ -23,45 +23,71 @@ export function ContactModal({ isOpen, onClose, onSuccessToast }: ContactModalPr
   const [honey, setHoney] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'sent' | 'error'>('idle');
   const [errorText, setErrorText] = useState('');
+  const [fallbackMailto, setFallbackMailto] = useState('');
   const nameRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (isOpen) {
       setStatus('idle');
       setErrorText('');
+      setFallbackMailto('');
       requestAnimationFrame(() => nameRef.current?.focus());
     }
   }, [isOpen]);
 
   if (!isOpen) return null;
 
+  const buildMailtoUrl = () => {
+    const subject = encodeURIComponent(`Portfolio Inquiry (${inquiryType}) - ${name.trim()}`);
+    const body = encodeURIComponent(
+      `Name: ${name.trim()}\nEmail: ${email.trim()}\nTopic: ${inquiryType}\n\n${message.trim()}`
+    );
+    return `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (honey) return; // Spam trap
+    if (honey) return;
     if (!name.trim() || !email.trim() || !message.trim()) return;
+
+    const mailtoUrl = buildMailtoUrl();
+    setFallbackMailto(mailtoUrl);
+
+    if (!PROFILE.web3formsKey) {
+      // No API key configured yet: open pre-filled email draft immediately without hanging
+      window.location.href = mailtoUrl;
+      setStatus('sent');
+      onSuccessToast('Opened pre-filled inquiry draft!');
+      return;
+    }
 
     setStatus('submitting');
     setErrorText('');
 
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 8000);
+
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(PROFILE.email)}`, {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
+        signal: controller.signal,
         body: JSON.stringify({
+          access_key: PROFILE.web3formsKey,
           name: name.trim(),
           email: email.trim(),
-          inquiryType,
+          subject: `Portfolio Inquiry (${inquiryType}) from ${name.trim()}`,
+          inquiry_type: inquiryType,
           message: message.trim(),
-          _subject: `Portfolio Inquiry (${inquiryType}) from ${name.trim()}`,
-          _template: 'table',
         }),
       });
 
-      if (!res.ok) {
-        throw new Error('Failed to send message');
+      const data = (await res.json()) as { success?: boolean; message?: string };
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || 'Failed to send message');
       }
 
       setStatus('sent');
@@ -71,9 +97,9 @@ export function ContactModal({ isOpen, onClose, onSuccessToast }: ContactModalPr
       onSuccessToast(`Inquiry sent to ${PROFILE.name}!`);
     } catch {
       setStatus('error');
-      setErrorText(
-        `Could not send right now. You can reach me directly at ${PROFILE.email}.`
-      );
+      setErrorText('Form delivery timed out. Use the button below to send via email instead.');
+    } finally {
+      window.clearTimeout(timeoutId);
     }
   };
 
@@ -103,20 +129,39 @@ export function ContactModal({ isOpen, onClose, onSuccessToast }: ContactModalPr
             </div>
             <div className="space-y-1.5">
               <h3 className="font-display text-xl font-bold text-ink dark:text-white">
-                Message sent
+                {PROFILE.web3formsKey ? 'Message sent' : 'Ready to send'}
               </h3>
               <p className="text-sm text-slateMuted dark:text-zinc-400 max-w-sm mx-auto">
-                Thanks for reaching out! Your inquiry has been delivered directly to{' '}
-                <span className="font-medium text-ink dark:text-white">{PROFILE.name}</span>.
+                {PROFILE.web3formsKey ? (
+                  <>
+                    Thanks for reaching out! Your inquiry has been delivered directly to{' '}
+                    <span className="font-medium text-ink dark:text-white">{PROFILE.name}</span>.
+                  </>
+                ) : (
+                  <>
+                    Your inquiry details are ready to send to{' '}
+                    <span className="font-medium text-ink dark:text-white">{PROFILE.email}</span>.
+                  </>
+                )}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-5 py-2 rounded-full bg-ink dark:bg-white text-white dark:text-ink text-xs font-medium hover:opacity-90 transition-opacity"
-            >
-              Done
-            </button>
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              {!PROFILE.web3formsKey && fallbackMailto && (
+                <a
+                  href={fallbackMailto}
+                  className="px-4 py-2 rounded-full border border-hairline dark:border-darkBorder text-xs font-medium text-ink dark:text-white inline-flex items-center gap-1.5 hover:border-emerald-500/40"
+                >
+                  Open Mail App <ExternalLink className="w-3 h-3" />
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-5 py-2 rounded-full bg-ink dark:bg-white text-white dark:text-ink text-xs font-medium hover:opacity-90 transition-opacity"
+              >
+                Done
+              </button>
+            </div>
           </div>
         ) : (
           <div className="space-y-5">
@@ -131,12 +176,12 @@ export function ContactModal({ isOpen, onClose, onSuccessToast }: ContactModalPr
                 Send an inquiry
               </h3>
               <p className="text-xs sm:text-sm text-slateMuted dark:text-zinc-400">
-                Share what you&apos;re looking to build or discuss, and it goes straight to my inbox.
+                Share what you&apos;re looking to build or discuss, and it goes straight to my
+                inbox.
               </p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
-              {/* Honeypot spam protection */}
               <input
                 type="text"
                 name="_honey"
@@ -226,7 +271,29 @@ export function ContactModal({ isOpen, onClose, onSuccessToast }: ContactModalPr
               </div>
 
               {status === 'error' && (
-                <p className="text-xs font-mono text-rose-600 dark:text-rose-400">{errorText}</p>
+                <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 space-y-2">
+                  <p className="text-xs font-mono text-rose-600 dark:text-rose-400">{errorText}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {fallbackMailto && (
+                      <a
+                        href={fallbackMailto}
+                        className="px-3 py-1.5 rounded-full bg-ink dark:bg-white text-white dark:text-ink text-xs font-medium inline-flex items-center gap-1.5"
+                      >
+                        Send via Email App <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(PROFILE.email);
+                        onSuccessToast(`Copied ${PROFILE.email}`);
+                      }}
+                      className="px-3 py-1.5 rounded-full border border-hairline dark:border-darkBorder text-xs font-medium inline-flex items-center gap-1.5"
+                    >
+                      <Copy className="w-3 h-3" /> Copy Email
+                    </button>
+                  </div>
+                </div>
               )}
 
               <div className="flex items-center justify-end gap-2.5 pt-1">
