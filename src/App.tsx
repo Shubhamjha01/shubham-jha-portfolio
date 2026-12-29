@@ -6,14 +6,17 @@ import { ContactModal } from './components/ContactModal';
 import { Footer } from './components/Footer';
 import { ActiveView, Header } from './components/Header';
 import { WorkView } from './components/WorkView';
-import { PROFILE, ProjectCategory, ProjectItem } from './data/portfolio';
+import { PROFILE, PROJECTS, ProjectCategory, ProjectItem } from './data/portfolio';
 import { playClickSound, spawnClickSplash } from './utils/tactile';
 
 export default function App() {
   const [activeView, setActiveView] = useState<ActiveView>(() =>
     window.location.hash === '#about' ? 'about' : 'work'
   );
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [selectedRef, setSelectedRef] = useState<{
+    category: ProjectCategory;
+    index: number;
+  } | null>(null);
   const [isAskOpen, setIsAskOpen] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -30,6 +33,9 @@ export default function App() {
 
   const splashRootRef = useRef<HTMLDivElement>(null);
   const toastTimerRef = useRef<number | null>(null);
+
+  const selectedList = selectedRef ? PROJECTS[selectedRef.category] : [];
+  const selectedProject = selectedRef ? selectedList[selectedRef.index] ?? null : null;
 
   // Sync dark mode class on <html>
   useEffect(() => {
@@ -60,12 +66,12 @@ export default function App() {
       } else if (e.key === 'Escape') {
         if (isAskOpen) setIsAskOpen(false);
         if (isContactOpen) setIsContactOpen(false);
-        if (selectedProject) setSelectedProject(null);
+        if (selectedRef) setSelectedRef(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isAskOpen, isContactOpen, selectedProject]);
+  }, [isAskOpen, isContactOpen, selectedRef]);
 
   // Global tactile click audio + splash effect
   useEffect(() => {
@@ -100,8 +106,25 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const handleOpenProject = useCallback((_category: ProjectCategory, project: ProjectItem) => {
-    setSelectedProject(project);
+  const handleOpenProject = useCallback((category: ProjectCategory, project: ProjectItem) => {
+    const idx = PROJECTS[category].findIndex((p) => p.id === project.id);
+    setSelectedRef({ category, index: idx >= 0 ? idx : 0 });
+  }, []);
+
+  const handlePrevProject = useCallback(() => {
+    setSelectedRef((prev) => {
+      if (!prev) return null;
+      const len = PROJECTS[prev.category].length;
+      return { category: prev.category, index: (prev.index - 1 + len) % len };
+    });
+  }, []);
+
+  const handleNextProject = useCallback(() => {
+    setSelectedRef((prev) => {
+      if (!prev) return null;
+      const len = PROJECTS[prev.category].length;
+      return { category: prev.category, index: (prev.index + 1) % len };
+    });
   }, []);
 
   return (
@@ -121,7 +144,12 @@ export default function App() {
 
       <main id="top" className="max-w-5xl mx-auto px-5 sm:px-8 pt-12 sm:pt-16 pb-20">
         {activeView === 'work' ? (
-          <WorkView onOpenProject={handleOpenProject} onSwitchView={handleSwitchView} />
+          <WorkView
+            onOpenProject={handleOpenProject}
+            onSwitchView={handleSwitchView}
+            onOpenContact={() => setIsContactOpen(true)}
+            onOpenAsk={() => setIsAskOpen(true)}
+          />
         ) : (
           <AboutView
             onCopyEmail={handleCopyEmail}
@@ -135,7 +163,14 @@ export default function App() {
         />
       </main>
 
-      <CaseStudyModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      <CaseStudyModal
+        project={selectedProject}
+        currentIndex={selectedRef?.index ?? 0}
+        totalCount={selectedList.length}
+        onPrev={handlePrevProject}
+        onNext={handleNextProject}
+        onClose={() => setSelectedRef(null)}
+      />
       <AskModal isOpen={isAskOpen} onClose={() => setIsAskOpen(false)} />
       <ContactModal
         isOpen={isContactOpen}

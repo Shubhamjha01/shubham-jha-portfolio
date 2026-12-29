@@ -1,13 +1,24 @@
 import { useEffect, useState } from 'react';
-import { ExternalLink, Play, Square, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ExternalLink, Play, Square, X } from 'lucide-react';
 import { ProjectItem } from '../data/portfolio';
 
 interface CaseStudyModalProps {
   project: ProjectItem | null;
+  currentIndex: number;
+  totalCount: number;
+  onPrev: () => void;
+  onNext: () => void;
   onClose: () => void;
 }
 
-export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
+export function CaseStudyModal({
+  project,
+  currentIndex,
+  totalCount,
+  onPrev,
+  onNext,
+  onClose,
+}: CaseStudyModalProps) {
   const [selectedStep, setSelectedStep] = useState(0);
   const [isSimulating, setIsSimulating] = useState(false);
 
@@ -29,6 +40,21 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
     }, 850);
     return () => window.clearInterval(timer);
   }, [isSimulating, project]);
+
+  useEffect(() => {
+    if (!project) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        onPrev();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        onNext();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [project, onPrev, onNext]);
 
   if (!project) return null;
 
@@ -68,7 +94,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
         <div className="space-y-6">
           <div className="space-y-3 pr-10">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-xs text-slateMuted dark:text-zinc-400">
+              <span className="font-mono text-xs text-zinc-600 dark:text-zinc-300">
                 {project.company}
               </span>
               <span className="text-hairline dark:text-darkBorder">•</span>
@@ -92,7 +118,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
             >
               {project.title}
             </h3>
-            <p className="text-sm sm:text-base text-slateMuted dark:text-zinc-400 leading-relaxed">
+            <p className="text-sm sm:text-base text-slateMuted dark:text-zinc-300 leading-relaxed">
               {project.summary}
             </p>
           </div>
@@ -100,13 +126,13 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
           {/* Interactive System Architecture Pipeline */}
           <div className="p-4 rounded-xl bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h4 className="font-mono text-[11px] uppercase tracking-wider text-slateMuted dark:text-zinc-500">
+              <h4 className="font-mono text-[11px] uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                 System Architecture Flow
               </h4>
               <button
                 type="button"
                 onClick={handleToggleSimulation}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono text-[10px] font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25 hover:bg-emerald-500/20 transition-colors"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono text-[11px] font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25 hover:bg-emerald-500/20 transition-colors"
               >
                 {isSimulating ? (
                   <>
@@ -157,7 +183,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
                 <span className="px-2 py-0.5 rounded font-mono text-[10px] uppercase bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 shrink-0">
                   {activeNode.stage}
                 </span>
-                <p className="text-slateMuted dark:text-zinc-300 leading-relaxed">
+                <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed">
                   {activeNode.detail}
                 </p>
               </div>
@@ -167,13 +193,13 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
           {/* Before vs After Comparison */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="p-3.5 rounded-xl border border-rose-200/70 dark:border-rose-500/20 bg-rose-50/60 dark:bg-rose-950/20 space-y-1">
-              <p className="font-mono text-[10px] uppercase tracking-wider text-rose-700 dark:text-rose-400 font-semibold">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-rose-700 dark:text-rose-400 font-semibold">
                 Before
               </p>
               <p className="text-xs sm:text-sm text-ink dark:text-zinc-200">{project.before}</p>
             </div>
             <div className="p-3.5 rounded-xl border border-emerald-200/70 dark:border-emerald-500/25 bg-emerald-50/70 dark:bg-emerald-950/25 space-y-1">
-              <p className="font-mono text-[10px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-semibold">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-semibold">
                 After
               </p>
               <p className="text-xs sm:text-sm text-ink dark:text-zinc-100 font-medium">
@@ -184,7 +210,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="p-4 rounded-xl bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder space-y-1.5">
-              <h4 className="font-mono text-[11px] uppercase tracking-wider text-slateMuted dark:text-zinc-500">
+              <h4 className="font-mono text-[11px] uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                 Problem
               </h4>
               <p className="text-sm text-ink dark:text-zinc-200 leading-relaxed">
@@ -192,7 +218,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
               </p>
             </div>
             <div className="p-4 rounded-xl bg-paper dark:bg-darkBg border border-hairline dark:border-darkBorder space-y-1.5">
-              <h4 className="font-mono text-[11px] uppercase tracking-wider text-slateMuted dark:text-zinc-500">
+              <h4 className="font-mono text-[11px] uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                 Approach
               </h4>
               <p className="text-sm text-ink dark:text-zinc-200 leading-relaxed">
@@ -211,7 +237,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
           </div>
 
           <div className="space-y-2.5">
-            <h4 className="font-mono text-[11px] uppercase tracking-wider text-slateMuted dark:text-zinc-500">
+            <h4 className="font-mono text-[11px] uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
               Tech Stack
             </h4>
             <div className="flex flex-wrap gap-2">
@@ -225,6 +251,31 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
               ))}
             </div>
           </div>
+
+          {/* Previous / Next Case Study Navigation */}
+          {totalCount > 1 && (
+            <div className="pt-4 border-t border-hairline dark:border-darkBorder flex items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={onPrev}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-hairline dark:border-darkBorder bg-paper dark:bg-darkBg text-xs font-medium text-ink dark:text-zinc-200 hover:border-emerald-500/40 transition-colors"
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
+                Previous
+              </button>
+              <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                {currentIndex + 1} / {totalCount}
+              </span>
+              <button
+                type="button"
+                onClick={onNext}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-hairline dark:border-darkBorder bg-paper dark:bg-darkBg text-xs font-medium text-ink dark:text-zinc-200 hover:border-emerald-500/40 transition-colors"
+              >
+                Next
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>

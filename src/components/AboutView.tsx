@@ -161,32 +161,32 @@ export function AboutView({ onCopyEmail, onOpenContact }: AboutViewProps) {
               <p className="font-mono text-xl sm:text-2xl font-semibold text-emerald-700 dark:text-emerald-400 tracking-tight">
                 {experience.short}
               </p>
-              <p className="font-mono text-[11px] text-slateMuted dark:text-zinc-400">
+              <p className="font-mono text-[11px] text-zinc-600 dark:text-zinc-300">
                 Experience (since Aug &apos;18)
               </p>
             </div>
             <div className="p-4 sm:p-5 rounded-2xl border border-indigo-200/80 dark:border-indigo-500/25 bg-gradient-to-br from-indigo-50/90 to-white dark:from-indigo-950/35 dark:to-darkCard space-y-1 shadow-sm">
-              <p className="font-mono text-xl sm:text-2xl font-semibold text-indigo-700 dark:text-indigo-400 tracking-tight">
-                $50M
+              <p className="font-mono text-base sm:text-lg font-semibold text-indigo-700 dark:text-indigo-400 tracking-tight leading-snug">
+                Pricing · Health · SRE
               </p>
-              <p className="font-mono text-[11px] text-slateMuted dark:text-zinc-400">
-                TAM Protected
+              <p className="font-mono text-[11px] text-zinc-600 dark:text-zinc-300">
+                Core Domains
               </p>
             </div>
             <div className="p-4 sm:p-5 rounded-2xl border border-sky-200/80 dark:border-sky-500/25 bg-gradient-to-br from-sky-50/90 to-white dark:from-sky-950/35 dark:to-darkCard space-y-1 shadow-sm">
-              <p className="font-mono text-xl sm:text-2xl font-semibold text-sky-700 dark:text-sky-400 tracking-tight">
-                56K
+              <p className="font-mono text-base sm:text-lg font-semibold text-sky-700 dark:text-sky-400 tracking-tight leading-snug">
+                AA360 Master
               </p>
-              <p className="font-mono text-[11px] text-slateMuted dark:text-zinc-400">
-                Accounts Automated
+              <p className="font-mono text-[11px] text-zinc-600 dark:text-zinc-300">
+                Certified RPA Architect
               </p>
             </div>
             <div className="p-4 sm:p-5 rounded-2xl border border-amber-200/80 dark:border-amber-500/25 bg-gradient-to-br from-amber-50/90 to-white dark:from-amber-950/35 dark:to-darkCard space-y-1 shadow-sm">
-              <p className="font-mono text-xl sm:text-2xl font-semibold text-amber-700 dark:text-amber-400 tracking-tight">
-                ~35 FTE
+              <p className="font-mono text-base sm:text-lg font-semibold text-amber-700 dark:text-amber-400 tracking-tight leading-snug">
+                Bengaluru, IN
               </p>
-              <p className="font-mono text-[11px] text-slateMuted dark:text-zinc-400">
-                Healthcare RPA Value
+              <p className="font-mono text-[11px] text-zinc-600 dark:text-zinc-300">
+                GTM Ops · LinkedIn
               </p>
             </div>
           </div>
@@ -255,7 +255,7 @@ export function AboutView({ onCopyEmail, onOpenContact }: AboutViewProps) {
                   </ul>
                 </div>
               </div>
-              <span className="font-mono text-xs text-slateMuted dark:text-zinc-500 whitespace-nowrap sm:text-right sm:pt-1.5 pl-[54px] sm:pl-0">
+              <span className="font-mono text-xs text-zinc-600 dark:text-zinc-400 whitespace-nowrap sm:text-right sm:pt-1.5 pl-[54px] sm:pl-0">
                 {item.period}
               </span>
             </div>
