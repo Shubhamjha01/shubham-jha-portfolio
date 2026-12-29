@@ -45,7 +45,7 @@ export const PROFILE = {
   role: 'AI & Automation Engineer',
   badge: 'AI & Automation Engineer · LinkedIn, Bengaluru',
   email: 'work@shubhamjha.dev',
-  web3formsKey: '', // Get a free key at https://web3forms.com for silent background form delivery
+  web3formsKey: 'b775eabf-8174-49ba-ab5b-4d02de0baaa3',
   linkedinUrl: 'https://www.linkedin.com/in/shubhamjha19/',
   githubUrl: 'https://github.com/Shubhamjha01',
   careerStartYear: 2018,
