@@ -57,7 +57,7 @@ export function ContactModal({ isOpen, onClose, onSuccessToast }: ContactModalPr
     setErrorText('');
 
     const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 8000);
+    const timeoutId = window.setTimeout(() => controller.abort(), 25000);
 
     try {
       const useWeb3Forms = Boolean(PROFILE.web3formsKey);
