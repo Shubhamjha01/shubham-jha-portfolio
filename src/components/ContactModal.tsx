@@ -53,14 +53,6 @@ export function ContactModal({ isOpen, onClose, onSuccessToast }: ContactModalPr
     const mailtoUrl = buildMailtoUrl();
     setFallbackMailto(mailtoUrl);
 
-    if (!PROFILE.web3formsKey) {
-      // No API key configured yet: open pre-filled email draft immediately without hanging
-      window.location.href = mailtoUrl;
-      setStatus('sent');
-      onSuccessToast('Opened pre-filled inquiry draft!');
-      return;
-    }
-
     setStatus('submitting');
     setErrorText('');
 
@@ -68,25 +60,43 @@ export function ContactModal({ isOpen, onClose, onSuccessToast }: ContactModalPr
     const timeoutId = window.setTimeout(() => controller.abort(), 8000);
 
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
+      const useWeb3Forms = Boolean(PROFILE.web3formsKey);
+      const endpoint = useWeb3Forms
+        ? 'https://api.web3forms.com/submit'
+        : `https://formsubmit.co/ajax/${encodeURIComponent(PROFILE.email)}`;
+
+      const payload = useWeb3Forms
+        ? {
+            access_key: PROFILE.web3formsKey,
+            name: name.trim(),
+            email: email.trim(),
+            subject: `Portfolio Inquiry (${inquiryType}) from ${name.trim()}`,
+            inquiry_type: inquiryType,
+            message: message.trim(),
+          }
+        : {
+            name: name.trim(),
+            email: email.trim(),
+            inquiryType,
+            message: message.trim(),
+            _subject: `Portfolio Inquiry (${inquiryType}) from ${name.trim()}`,
+            _template: 'table',
+          };
+
+      const res = await fetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         signal: controller.signal,
-        body: JSON.stringify({
-          access_key: PROFILE.web3formsKey,
-          name: name.trim(),
-          email: email.trim(),
-          subject: `Portfolio Inquiry (${inquiryType}) from ${name.trim()}`,
-          inquiry_type: inquiryType,
-          message: message.trim(),
-        }),
+        body: JSON.stringify(payload),
       });
 
-      const data = (await res.json()) as { success?: boolean; message?: string };
-      if (!res.ok || !data.success) {
+      const data = (await res.json()) as { success?: boolean | string; message?: string };
+      const isOk =
+        res.ok && (data.success === true || data.success === 'true' || !useWeb3Forms);
+      if (!isOk) {
         throw new Error(data.message || 'Failed to send message');
       }
 
@@ -129,39 +139,20 @@ export function ContactModal({ isOpen, onClose, onSuccessToast }: ContactModalPr
             </div>
             <div className="space-y-1.5">
               <h3 className="font-display text-xl font-bold text-ink dark:text-white">
-                {PROFILE.web3formsKey ? 'Message sent' : 'Ready to send'}
+                Message sent
               </h3>
               <p className="text-sm text-slateMuted dark:text-zinc-400 max-w-sm mx-auto">
-                {PROFILE.web3formsKey ? (
-                  <>
-                    Thanks for reaching out! Your inquiry has been delivered directly to{' '}
-                    <span className="font-medium text-ink dark:text-white">{PROFILE.name}</span>.
-                  </>
-                ) : (
-                  <>
-                    Your inquiry details are ready to send to{' '}
-                    <span className="font-medium text-ink dark:text-white">{PROFILE.email}</span>.
-                  </>
-                )}
+                Thanks for reaching out! Your inquiry has been delivered directly to{' '}
+                <span className="font-medium text-ink dark:text-white">{PROFILE.name}</span>.
               </p>
             </div>
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              {!PROFILE.web3formsKey && fallbackMailto && (
-                <a
-                  href={fallbackMailto}
-                  className="px-4 py-2 rounded-full border border-hairline dark:border-darkBorder text-xs font-medium text-ink dark:text-white inline-flex items-center gap-1.5 hover:border-emerald-500/40"
-                >
-                  Open Mail App <ExternalLink className="w-3 h-3" />
-                </a>
-              )}
-              <button
-                type="button"
-                onClick={onClose}
-                className="px-5 py-2 rounded-full bg-ink dark:bg-white text-white dark:text-ink text-xs font-medium hover:opacity-90 transition-opacity"
-              >
-                Done
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-5 py-2 rounded-full bg-ink dark:bg-white text-white dark:text-ink text-xs font-medium hover:opacity-90 transition-opacity"
+            >
+              Done
+            </button>
           </div>
         ) : (
           <div className="space-y-5">
